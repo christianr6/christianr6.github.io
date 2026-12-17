@@ -184,3 +184,77 @@ test('daily streak gives one egg per day', () => {
   assert.equal(L.claimDaily(s, 'd3', 'd2').count, 2);
   assert.equal(L.claimDaily(s, 'd9', 'd8').count, 1);
 });
+
+test('salvage builds a combo and can hit a jackpot', () => {
+  const s = L.newState(0);
+  const a = L.salvage(s, 10, () => 0.5);
+  assert.deepEqual([a.gain, a.combo, a.lucky], [2, 1, false]);
+  for (let k = 0; k < 60; k++) L.salvage(s, 10.1, () => 0.5);
+  const top = L.salvage(s, 10.2, () => 0.5);
+  assert.equal(top.combo, 50);
+  assert.equal(top.gain, 6); // 2 tin at 3x
+  assert.equal(L.salvage(s, 20, () => 0.01).gain, 20); // combo lapsed, jackpot x10
+});
+
+test('lucky hatch guarantees a Rare after nine misses', () => {
+  const s = L.newState(0);
+  for (let k = 0; k < 9; k++) {
+    s.eggs[0] = 1;
+    L.incubate(s, 0, 0);
+    assert.ok(L.hatch(s, 0, 100, () => 0).species.rarity < 2);
+  }
+  assert.equal(s.pity, 9);
+  s.eggs[0] = 1;
+  L.incubate(s, 0, 0);
+  const h = L.hatch(s, 0, 100, () => 0);
+  assert.equal(h.species.rarity, 2);
+  assert.equal(h.lucky, true);
+  assert.equal(s.pity, 0);
+});
+
+test('goals come in order and pay out once', () => {
+  const s = L.newState(0);
+  assert.equal(L.questStatus(s).done, false);
+  assert.equal(L.claimQuest(s), null);
+  L.incubate(s, 0, 0);
+  assert.equal(L.questStatus(s).done, true);
+  assert.deepEqual(L.claimQuest(s), { res: { tin: 30 } });
+  assert.equal(s.res.tin, 30);
+  assert.equal(L.questStatus(s).text, 'Hatch a robot');
+  for (const q of L.QUESTS) assert.equal(typeof q.at(L.newState(0)), 'number');
+});
+
+test('daily missions track progress since the day began', () => {
+  const s = L.newState(0);
+  s.stats.raidsWon = 7;
+  L.claimDaily(s, 'd1', 'd0');
+  const eggs = s.eggs[0];
+  assert.equal(L.missionStatus(s).find((m) => m.id === 'raid').at, 0);
+  assert.equal(L.claimMission(s, 'raid'), null);
+  s.stats.raidsWon = 10;
+  assert.deepEqual(L.claimMission(s, 'raid'), { egg: 0 });
+  assert.equal(L.claimMission(s, 'raid'), null);
+  assert.equal(s.eggs[0], eggs + 1);
+});
+
+test('each new yard level pays one egg', () => {
+  const s = L.newState(0);
+  s.xp = L.xpToNext(1) + L.xpToNext(2);
+  assert.equal(L.levelRewards(s).length, 2);
+  assert.equal(s.eggs[0], 3);
+  assert.equal(L.levelRewards(s).length, 0);
+});
+
+test('crates give an egg, a boost or scrap, and boosts double digging', () => {
+  const s = L.newState(0);
+  assert.equal(L.crateDue(s, 10), false);
+  assert.equal(L.crateDue(s, 40), true);
+  assert.equal(L.openCrate(s, 40, () => 0.1).kind, 'egg');
+  assert.ok(s.crateAt > 40 + 120);
+  assert.equal(L.openCrate(s, 40, () => 0.99).res.tin, 45);
+  const b = L.newState(0);
+  L.openCrate(b, 0, () => 0.3);
+  assert.equal(b.boostUntil, 60);
+  L.advance(b, 100, () => 0.5);
+  assert.equal(b.res.tin, 0.5 * 160);
+});

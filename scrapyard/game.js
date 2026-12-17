@@ -9,12 +9,19 @@ let S = load();
 let tab = 'yard';
 let sheet = null; // open bottom sheet, e.g. { type: 'bot', id }
 let B = null; // battle in progress
-const last = { main: '', sheet: '', top: '', nav: '' };
+const last = { main: '', sheet: '', top: '', nav: '', goal: '' };
 
 function load() {
   try {
     const raw = localStorage.getItem(KEY);
-    if (raw) return Object.assign(L.newState(now()), JSON.parse(raw));
+    if (raw) {
+      const fresh = L.newState(now());
+      const saved = JSON.parse(raw);
+      const state = Object.assign(fresh, saved);
+      state.stats = Object.assign(L.newState(0).stats, saved.stats);
+      if (saved.rewardedLevel === undefined) state.rewardedLevel = L.yardLevel(state.xp).level;
+      return state;
+    }
   } catch (e) { /* a broken save starts a new yard */ }
   return L.newState(now());
 }
@@ -25,6 +32,42 @@ function dayStr(offset = 0) {
   const d = new Date(Date.now() + offset * 86400000);
   return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
 }
+
+// ---------- sound and vibration ----------
+
+let ac = null;
+function beep(freqs, dur = 0.08, type = 'square', vol = 0.05) {
+  if (S.muted) return;
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    let t = ac.currentTime;
+    for (const f of freqs) {
+      const o = ac.createOscillator(), g = ac.createGain();
+      o.type = type;
+      o.frequency.value = f;
+      g.gain.setValueAtTime(vol, t);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g).connect(ac.destination);
+      o.start(t);
+      o.stop(t + dur);
+      t += dur * 0.8;
+    }
+  } catch (e) { /* no audio available */ }
+}
+const sfx = {
+  tap: () => beep([380 + S.combo * 9], 0.05),
+  jackpot: () => beep([523, 659, 784, 1047], 0.09, 'triangle', 0.08),
+  buy: () => beep([330, 440], 0.06),
+  claim: () => beep([660, 880, 1320], 0.08, 'triangle', 0.07),
+  shake: () => beep([180, 200, 180, 220], 0.09, 'sine', 0.06),
+  hatch: (rarity) => beep([523, 659, 784, 988, 1175, 1568].slice(0, 2 + rarity), 0.1, 'triangle', 0.08),
+  hit: () => beep([150], 0.08, 'sawtooth', 0.06),
+  ult: () => beep([220, 330, 440, 660, 110], 0.09, 'sawtooth', 0.07),
+  win: () => beep([523, 659, 784, 1047, 1319], 0.11, 'triangle', 0.08),
+  lose: () => beep([330, 262, 196], 0.16, 'sine', 0.07),
+  crate: () => beep([880, 1175], 0.07, 'triangle', 0.06),
+};
+const buzz = (pattern) => { if (!S.muted && navigator.vibrate) navigator.vibrate(pattern); };
 
 // ---------- formatting ----------
 
@@ -46,6 +89,10 @@ function costHtml(cost) {
 function buyBtn(act, cost, label, extra = '') {
   if (!cost) return '<span class="muted">Max</span>';
   return `<button class="btn small" data-act="${act}" ${extra} ${L.canPay(S, cost) ? '' : 'disabled'}>${label} ${costHtml(cost)}</button>`;
+}
+function rewardText(reward) {
+  if (reward.egg !== undefined) return L.EGG_NAME[reward.egg];
+  return Object.keys(reward.res).map((r) => `${fmt(reward.res[r])} ${r}`).join(', ');
 }
 const weakTo = (type) => Object.keys(L.BEATS).find((t) => L.BEATS[t] === type);
 
@@ -97,13 +144,26 @@ function renderTop() {
     <div class="res"><b><i class="dot ${r}"></i>${fmt(S.res[r])}</b><small>${L.RES_NAME[r]} +${fmtRate(rates[r])}/s</small></div>`).join('');
   return `<div class="brand"><h1>Scrapyard</h1><span class="lv">Yard level ${lv.level} · ${fmt(lv.into)}/${fmt(lv.need)} XP</span></div>
     <div class="xpbar"><i style="width:${(100 * lv.into / lv.need).toFixed(1)}%"></i></div>
-    <div class="resrow">${res}</div>`;
+    <div class="resrow">${res}</div>
+    ${S.boostUntil > now() ? `<div class="boost">2× digging for ${clock(S.boostUntil - now())}</div>` : ''}`;
+}
+
+function renderGoal() {
+  const q = L.questStatus(S);
+  if (!q) return '<div class="goal"><span class="gl">Goals</span><span class="gt">All goals done. The yard is yours.</span></div>';
+  return `<button class="goal ${q.done ? 'done' : ''}" data-act="claimquest" ${q.done ? '' : 'disabled'}>
+    <span class="gl">Goal ${q.index + 1}/${L.QUESTS.length}</span>
+    <span class="gt">${q.text}${q.goal > 1 ? ` <b>${fmt(q.at)}/${fmt(q.goal)}</b>` : ''}</span>
+    <span class="gr">${q.done ? 'Claim' : 'Reward'}: ${rewardText(q.reward)}</span>
+    <i style="width:${(100 * q.at / q.goal).toFixed(0)}%"></i></button>`;
 }
 
 function renderNav() {
   const ready = S.incubator.filter((e) => e.doneAt <= now()).length;
+  const claimable = L.missionStatus(S).filter((m) => m.done && !m.claimed).length;
+  const badge = { eggs: ready, yard: claimable };
   const tabs = [['yard', 'Yard'], ['eggs', 'Eggs'], ['raid', 'Raid'], ['bots', 'Bots']];
-  return tabs.map(([id, name]) => `<button data-act="tab" data-tab="${id}" class="${tab === id ? 'on' : ''}">${name}${id === 'eggs' && ready ? `<span class="badge">${ready}</span>` : ''}</button>`).join('');
+  return tabs.map(([id, name]) => `<button data-act="tab" data-tab="${id}" class="${tab === id ? 'on' : ''}">${name}${badge[id] ? `<span class="badge">${badge[id]}</span>` : ''}</button>`).join('');
 }
 
 // ---------- tabs ----------
@@ -137,7 +197,11 @@ function renderYard() {
   }).join('');
   return `
     <div class="pen"><span class="pen-title">The pen · ${miners.length}/${S.slots} digging</span><div class="slots">${pen}</div></div>
-    <button class="btn salvage" data-act="salvage">Salvage scrap +${1 + lv} tin</button>
+    <button class="btn salvage" data-act="salvage">Salvage scrap</button>
+    <div class="combo" id="combo"><i></i><span></span></div>
+    <div class="card"><h2>Today's missions · day ${S.streak.count} streak</h2>${L.missionStatus(S).map((m) => `
+      <div class="row"><div class="grow"><b>${m.text}</b><div class="bar"><i style="width:${100 * m.at / m.goal}%"></i></div><small>${m.at}/${m.goal} · reward: ${L.EGG_NAME[L.maxZone(S)]}</small></div>
+        ${m.claimed ? '<span class="ok">Done ✓</span>' : `<button class="btn small" data-act="mission" data-id="${m.id}" ${m.done ? '' : 'disabled'}>Claim</button>`}</div>`).join('')}</div>
     <div class="card"><h2>Gate guards</h2>
       <div class="gate">${gate}<div class="info"><b>Defence ${L.guardPower(S).toFixed(1)}</b>${raidInfo}</div></div></div>
     <div class="card"><h2>Workshop</h2>
@@ -172,6 +236,9 @@ function renderEggs() {
   return `
     <div class="card"><h2>Incubator ${S.incubator.length}/${S.incSlots}</h2>${inc}
       <div class="row"><div class="grow"><small>Hatch more eggs at once</small></div>${buyBtn('buy', L.incSlotCost(S), 'Add slot', 'data-kind="inc"')}</div></div>
+    <div class="card"><h2>Lucky hatch</h2>
+      <div class="bar big"><i style="width:${100 * S.pity / (L.PITY - 1)}%"></i></div>
+      <p class="muted" style="font-size:12.5px;margin-top:6px">${S.pity >= L.PITY - 1 ? '<b class="r2">Charged! Your next egg is Rare or better.</b>' : `A <span class="r2">Rare</span> or better is guaranteed within ${L.PITY - S.pity} hatch${L.PITY - S.pity > 1 ? 'es' : ''}.`}</p></div>
     <div class="card"><h2>Egg stash</h2>${stash}<p class="muted" style="font-size:12.5px;margin-top:8px">Raids pay eggs for free. A duplicate robot levels up the one you own.</p></div>
     <div class="card"><h2>Move chips</h2>${chips || '<p class="muted">None yet. Rivals drop them when you win a raid.</p>'}
       ${chips ? '<p class="muted" style="font-size:12.5px;margin-top:8px">Open a robot in Bots to teach a move.</p>' : ''}</div>`;
@@ -221,7 +288,7 @@ function renderBots() {
   return `<div class="card"><h2>Catalog ${owned}/${L.SPECIES.length}</h2>
       <p class="muted" style="font-size:12.5px;margin-bottom:8px"><span class="tag spark">Spark</span> beats <span class="tag hydro">Hydraulic</span> beats <span class="tag thermal">Thermal</span> beats <span class="tag spark">Spark</span></p>
       <div class="grid">${cells}</div></div>
-    <p style="text-align:center;margin-top:16px"><button class="muted" data-act="reset" style="text-decoration:underline;font-size:12.5px">Reset save</button></p>`;
+    <p style="text-align:center;margin-top:16px"><button class="muted" data-act="mute" style="text-decoration:underline;font-size:12.5px">Sound: ${S.muted ? 'off' : 'on'}</button> · <button class="muted" data-act="reset" style="text-decoration:underline;font-size:12.5px">Reset save</button></p>`;
 }
 
 function renderMain() {
@@ -287,9 +354,14 @@ function renderSheet() {
       ${ids.map((id) => { const n = sheet.team.indexOf(id); return botRow(id, 'toggle', '', n >= 0).replace('</small>', `</small>${n >= 0 ? ` <b class="ok">#${n + 1}</b>` : ''}`); }).join('')}
       <button class="btn" style="width:100%;margin-top:12px" data-act="fight" ${sheet.team.length ? '' : 'disabled'}>Start raid</button></div>`;
   }
+  if (sheet.type === 'hatching') {
+    return `<div class="sheet"><div class="reveal"><div class="cracking rr${sheet.result.species.rarity}"><i class="egg t${sheet.tier}"></i></div>
+      <h3>Something is moving…</h3><p class="muted" style="margin-bottom:12px">&nbsp;</p></div></div>`;
+  }
   if (sheet.type === 'hatched') {
     const h = sheet.result, s = h.species;
-    return `<div class="sheet"><div class="reveal">${botSvg(s.id)}<h3 class="r${s.rarity}">${s.name}</h3>
+    return `<div class="sheet"><div class="reveal rr${s.rarity}">${s.rarity >= 2 ? '<div class="rays"></div>' : ''}${botSvg(s.id)}
+      ${h.lucky ? '<p><span class="tag spark">Lucky hatch</span></p>' : ''}<h3 class="r${s.rarity}">${s.name}</h3>
       <p><span class="tag ${s.type}">${L.TYPE_NAME[s.type]}</span> <span class="r${s.rarity}">${L.RARITIES[s.rarity]}</span></p>
       <p style="margin:8px 0 12px">${h.isNew ? `New robot! ${S.bots[s.id].job === 'mine' ? 'It went straight into the pen.' : 'The pen is full, so it is resting.'}` : `Duplicate: your ${s.name} is now level ${h.level}.`}</p>
       <button class="btn" data-act="close">Nice</button></div></div>`;
@@ -382,6 +454,7 @@ async function playEvent(ev) {
   B.msg = `${me.name} uses ${mv.name}!`;
   B.sub = '';
   B.fx = { lunge: mv.heal ? null : ev.side, banner: mv.basic ? null : mv.name, type: mv.type };
+  if (!mv.basic) sfx.ult();
   renderBattle();
   await wait(mv.basic ? 280 : 900);
   if (ev.heal !== undefined) {
@@ -392,6 +465,8 @@ async function playEvent(ev) {
     (ev.side === 'p' ? view.ehp : view.php)[ev.idx] = ev.hpAfter;
     B.sub = `${ev.dmg} damage.${ev.mult > 1 ? ' Type advantage!' : ev.mult < 1 ? ' Resisted.' : ''}`;
     B.fx = { hit: ev.side === 'p' ? 'e' : 'p', flash: !mv.basic };
+    sfx.hit();
+    buzz(mv.basic ? 15 : [30, 30, 60]);
   }
   renderBattle();
   await wait(520);
@@ -418,6 +493,7 @@ async function doMove(moveId) {
 function endBattle(won) {
   const loot = L.finishRaid(S, B.z, B.i, won, now());
   sheet = { type: 'loot', loot, name: B.rival.name };
+  (won ? sfx.win : sfx.lose)();
   B = null;
   renderBattle();
   save();
@@ -438,13 +514,15 @@ const actions = {
   tab(d) { tab = d.tab; window.scrollTo(0, 0); },
   close() { sheet = null; },
   salvage(d, el) {
-    const gain = L.salvage(S);
+    const hit = L.salvage(S, now());
     const f = document.createElement('span');
-    f.className = 'float';
-    f.textContent = `+${gain}`;
+    f.className = `float ${hit.lucky ? 'jackpot' : ''}`;
+    f.textContent = hit.lucky ? `JACKPOT +${hit.gain}` : `+${hit.gain}`;
+    if (hit.lucky) { sfx.jackpot(); buzz([20, 40, 80]); } else { sfx.tap(); buzz(8); }
+    showCombo();
     f.style.left = `${30 + Math.random() * 40}%`;
     el.appendChild(f);
-    setTimeout(() => f.remove(), 700);
+    setTimeout(() => f.remove(), 1100);
   },
   pick(d) { sheet = { type: 'pick', job: d.job }; },
   bot(d) { sheet = { type: 'bot', id: d.id }; },
@@ -453,14 +531,44 @@ const actions = {
       toast(d.job === 'mine' ? 'The pen is full. Expand it or rest a robot first.' : 'All three guard posts are taken.', 'bad');
     } else if (sheet && sheet.type === 'pick') sheet = null;
   },
-  buy(d) { ({ slot: L.buySlot, drill: L.buyDrill, fence: L.buyFence, inc: L.buyIncSlot })[d.kind](S); },
-  tune(d) { L.tuneUp(S, d.id); },
+  buy(d) { if (({ slot: L.buySlot, drill: L.buyDrill, fence: L.buyFence, inc: L.buyIncSlot })[d.kind](S)) sfx.buy(); },
+  tune(d) { if (L.tuneUp(S, d.id)) sfx.buy(); },
+  claimquest() {
+    const reward = L.claimQuest(S);
+    if (reward) { toast(`Goal complete! +${rewardText(reward)}`, 'good'); sfx.claim(); buzz(25); }
+  },
+  mission(d) {
+    const reward = L.claimMission(S, d.id);
+    if (reward) { toast(`Mission complete! +${rewardText(reward)}`, 'good'); sfx.claim(); buzz(25); }
+  },
+  crate(d, el) {
+    const c = L.openCrate(S, now());
+    el.remove();
+    crateEl = null;
+    sfx.crate();
+    buzz(20);
+    if (c.kind === 'egg') toast(`Supply crate: a ${L.EGG_NAME[c.tier]}!`, 'good');
+    else if (c.kind === 'boost') toast('Supply crate: fresh batteries! 2× digging for 60 seconds.', 'good');
+    else toast(`Supply crate: +${rewardText(c)}`, 'good');
+  },
+  mute() { S.muted = !S.muted; },
   teach(d) { if (L.teachMove(S, d.id, Number(d.slot), d.move)) toast(`${L.SPECIES_BY_ID[d.id].name} learned ${L.MOVES[d.move].name}!`, 'good'); },
-  buyegg(d) { L.buyEgg(S, Number(d.tier)); },
-  incubate(d) { L.incubate(S, Number(d.tier), now()); },
+  buyegg(d) { if (L.buyEgg(S, Number(d.tier))) sfx.buy(); },
+  incubate(d) { if (L.incubate(S, Number(d.tier), now())) sfx.buy(); },
   hatch(d) {
+    const tier = S.incubator[Number(d.index)].tier;
     const result = L.hatch(S, Number(d.index), now());
-    if (result) sheet = { type: 'hatched', result };
+    if (!result) return;
+    sheet = { type: 'hatching', result, tier };
+    sfx.shake();
+    buzz([30, 60, 30, 60, 30]);
+    setTimeout(() => {
+      if (!sheet || sheet.result !== result) return;
+      sheet = { type: 'hatched', result };
+      sfx.hatch(result.species.rarity);
+      buzz(result.species.rarity >= 2 ? [40, 40, 120] : 30);
+      render();
+    }, 1400);
   },
   raid(d) {
     const team = Object.keys(S.bots).sort(byPower).slice(0, 3);
@@ -498,7 +606,7 @@ document.addEventListener('click', (e) => {
   render();
 });
 $('sheet').addEventListener('click', (e) => {
-  if (e.target.id === 'sheet' && sheet && !['hatched', 'loot', 'away'].includes(sheet.type)) { sheet = null; render(); }
+  if (e.target.id === 'sheet' && sheet && !['hatching', 'hatched', 'loot', 'away'].includes(sheet.type)) { sheet = null; render(); }
 });
 
 // ---------- loop ----------
@@ -510,8 +618,39 @@ function setHtml(id, key, html) {
   }
 }
 
+// Combo meter under the salvage button; drawn directly so taps never rebuild the yard.
+function showCombo() {
+  const el = $('combo');
+  if (!el) return;
+  const live = now() - S.lastTap <= 1.5 && S.combo > 1;
+  el.classList.toggle('on', live);
+  if (!live) return;
+  el.firstChild.style.width = `${2 * S.combo}%`;
+  el.lastChild.textContent = `Combo ×${(1 + (S.combo - 1) / 24.5).toFixed(1)}`;
+}
+
+// A supply crate drifts across the screen every few minutes; tap it before it leaves.
+let crateEl = null;
+function maybeCrate() {
+  if (crateEl || B || sheet || document.hidden || !L.crateDue(S, now())) return;
+  crateEl = document.createElement('button');
+  crateEl.id = 'crate';
+  crateEl.dataset.act = 'crate';
+  crateEl.setAttribute('aria-label', 'Supply crate');
+  crateEl.style.top = `${22 + Math.random() * 30}%`;
+  crateEl.innerHTML = '<i></i>';
+  crateEl.addEventListener('animationend', (e) => {
+    if (e.target !== crateEl) return;
+    crateEl.remove();
+    crateEl = null;
+    L.skipCrate(S, now());
+  });
+  document.body.appendChild(crateEl);
+}
+
 function render() {
-  setHtml('top', 'top', renderTop());
+  setHtml('hud', 'top', renderTop());
+  setHtml('goal', 'goal', renderGoal());
   setHtml('nav', 'nav', renderNav());
   setHtml('main', 'main', renderMain());
   const sh = renderSheet();
@@ -525,14 +664,21 @@ function tick() {
   const out = L.advance(S, now());
   for (const r of out.raids) {
     if (r.repelled) toast(`${r.rival} tried to raid you. Your guards drove them off! +${r.bonus} tin`, 'good');
-    else toast(`${r.rival} raided your yard and took ${Object.keys(r.lost).map((k) => `${fmt(r.lost[k])} ${k}`).join(', ') || 'nothing'}. Post guards at the gate.`, 'bad');
+    else buzz([60, 40, 60]), toast(`${r.rival} raided your yard and took ${Object.keys(r.lost).map((k) => `${fmt(r.lost[k])} ${k}`).join(', ') || 'nothing'}. Post guards at the gate.`, 'bad');
   }
+  for (const up of L.levelRewards(S)) {
+    toast(`Yard level ${up.level}! +${rewardText(up.reward)}`, 'good');
+    sfx.claim();
+  }
+  maybeCrate();
+  showCombo();
   render();
 }
 
 // Catch up on time away, then start.
 const away = L.advance(S, now());
 const daily = L.claimDaily(S, dayStr(0), dayStr(-1));
+if (!S.daily) S.daily = { day: dayStr(0), base: { hatched: S.stats.hatched, raidsWon: S.stats.raidsWon, taps: S.stats.taps }, claimed: {} };
 if (away.dt > 60) sheet = { type: 'away', away, daily };
 else if (daily) toast(`Daily egg: ${L.EGG_NAME[daily.tier]} added to your stash. Day ${daily.count} streak.`, 'good');
 save();

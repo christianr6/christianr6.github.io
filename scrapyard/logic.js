@@ -68,6 +68,7 @@ const CHIP_POOLS = [
   ['voltlance', 'meteorpiston', 'solardrive', 'finalprotocol'],
 ];
 
+export const PITY = 10;
 export const EGG_NAME = ['Rusty Egg', 'Copper Egg', 'Titanium Egg', 'Plasma Egg'];
 export const HATCH_TIME = [20, 120, 600, 1800];
 // Chance of each rarity (Common..Legendary) per egg tier, in percent.
@@ -106,7 +107,16 @@ export function newState(now) {
     last: now,
     lastRaid: now,
     streak: { day: null, count: 0 },
-    stats: { hatched: 0, raidsWon: 0, taps: 0 },
+    stats: { hatched: 0, raidsWon: 0, taps: 0, incubated: 0, taught: 0, crates: 0 },
+    quest: 0,
+    pity: 0,
+    rewardedLevel: 1,
+    crateAt: now + 40,
+    boostUntil: 0,
+    daily: null,
+    combo: 0,
+    lastTap: 0,
+    muted: false,
   };
 }
 
@@ -183,11 +193,16 @@ export function guardPower(state) {
   return sum * (1 + 0.25 * state.fence);
 }
 
-export function salvage(state) {
-  const gain = 1 + yardLevel(state.xp).level;
+// Fast taps build a combo (up to 3x); a few taps hit a jackpot worth ten.
+export function salvage(state, now = 0, rng = Math.random) {
+  state.combo = now - state.lastTap <= 1.5 ? Math.min(50, state.combo + 1) : 1;
+  state.lastTap = now;
+  const lucky = rng() < 0.04;
+  const mult = 1 + (state.combo - 1) / 24.5;
+  const gain = Math.round((1 + yardLevel(state.xp).level) * mult * (lucky ? 10 : 1));
   state.res.tin += gain;
   state.stats.taps++;
-  return gain;
+  return { gain, combo: state.combo, mult, lucky };
 }
 
 // ---------- costs ----------
@@ -269,6 +284,7 @@ export function incubate(state, tier, now) {
   if (state.eggs[tier] < 1 || state.incubator.length >= state.incSlots) return false;
   state.eggs[tier]--;
   state.incubator.push({ tier, doneAt: now + HATCH_TIME[tier] });
+  state.stats.incubated++;
   return true;
 }
 
@@ -286,7 +302,11 @@ export function hatch(state, index, now, rng = Math.random) {
   const slot = state.incubator[index];
   if (!slot || now < slot.doneAt) return null;
   state.incubator.splice(index, 1);
-  const rarity = rollRarity(slot.tier, rng);
+  let rarity = rollRarity(slot.tier, rng);
+  // Lucky hatch: after a dry run, the next egg is Rare or better.
+  const lucky = state.pity >= PITY - 1 && rarity < 2;
+  if (lucky) rarity = 2;
+  state.pity = rarity >= 2 ? 0 : state.pity + 1;
   const pool = SPECIES.filter((s) => s.rarity === rarity);
   const species = pool[Math.min(pool.length - 1, Math.floor(rng() * pool.length))];
   let isNew = false;
@@ -300,7 +320,7 @@ export function hatch(state, index, now, rng = Math.random) {
   }
   state.xp += 10 * (slot.tier + 1);
   state.stats.hatched++;
-  return { species, isNew, level: state.bots[species.id].level };
+  return { species, isNew, level: state.bots[species.id].level, lucky };
 }
 
 // ---------- moves ----------
@@ -311,6 +331,7 @@ export function teachMove(state, id, slot, moveId) {
   if (!(state.chips[moveId] > 0) || bot.moves.includes(moveId)) return false;
   state.chips[moveId]--;
   bot.moves[slot] = moveId;
+  state.stats.taught++;
   return true;
 }
 
@@ -492,7 +513,9 @@ export function runDefenseRaids(state, now, rng = Math.random) {
 // Moves the yard forward to `now`: mining (capped by the battery) and any raids that came due.
 export function advance(state, now, rng = Math.random) {
   const dt = Math.max(0, now - state.last);
-  const mined = Math.min(dt, OFFLINE_CAP);
+  // A dig boost counts its seconds twice.
+  const boosted = Math.max(0, Math.min(now, state.boostUntil) - state.last);
+  const mined = Math.min(dt, OFFLINE_CAP) + Math.min(boosted, dt);
   const rates = mineRates(state);
   const gains = {};
   for (const r of RES) {
@@ -508,7 +531,133 @@ export function claimDaily(state, today, yesterday) {
   if (state.streak.day === today) return null;
   state.streak.count = state.streak.day === yesterday ? state.streak.count + 1 : 1;
   state.streak.day = today;
+  state.daily = { day: today, base: { hatched: state.stats.hatched, raidsWon: state.stats.raidsWon, taps: state.stats.taps }, claimed: {} };
   const tier = Math.min(3, maxZone(state) + (state.streak.count >= 3 ? 1 : 0));
   state.eggs[tier]++;
   return { tier, count: state.streak.count };
+}
+
+// ---------- goals, missions and surprises ----------
+
+const owned = (s) => Object.keys(s.bots).length;
+const topLevel = (s) => Math.max(...Object.values(s.bots).map((b) => b.level));
+const bestRarity = (s) => Math.max(...Object.keys(s.bots).map((id) => SPECIES_BY_ID[id].rarity));
+const flag = (v) => (v ? 1 : 0);
+
+// One goal at a time, in order. `at` returns progress so far; `goal` is the target.
+export const QUESTS = [
+  { text: 'Put an egg in the incubator', goal: 1, at: (s) => s.stats.incubated, reward: { res: { tin: 30 } } },
+  { text: 'Hatch a robot', goal: 1, at: (s) => s.stats.hatched, reward: { egg: 0 } },
+  { text: 'Salvage scrap 25 times', goal: 25, at: (s) => s.stats.taps, reward: { res: { tin: 60 } } },
+  { text: 'Win a raid', goal: 1, at: (s) => s.stats.raidsWon, reward: { egg: 0 } },
+  { text: 'Post a guard at the gate', goal: 1, at: (s) => botsWithJob(s, 'guard').length, reward: { res: { tin: 80 } } },
+  { text: 'Tune a robot up to level 3', goal: 3, at: topLevel, reward: { egg: 0 } },
+  { text: 'Own 4 robots', goal: 4, at: owned, reward: { res: { tin: 150 } } },
+  { text: 'Build your first fence level', goal: 1, at: (s) => s.fence, reward: { egg: 0 } },
+  { text: 'Teach a robot a move', goal: 1, at: (s) => s.stats.taught, reward: { res: { tin: 200 } } },
+  { text: 'Beat Scrap Baron Grudge', goal: 1, at: (s) => flag(s.bosses[0]), reward: { egg: 1 } },
+  { text: 'Fit the copper drill', goal: 1, at: (s) => s.drill, reward: { res: { tin: 300 } } },
+  { text: 'Open the Copper Pit', goal: 1, at: (s) => flag(zoneUnlocked(s, 1)), reward: { egg: 1 } },
+  { text: 'Own 8 robots', goal: 8, at: owned, reward: { res: { copper: 100 } } },
+  { text: 'Win 15 raids', goal: 15, at: (s) => s.stats.raidsWon, reward: { egg: 1 } },
+  { text: 'Own a Rare robot or better', goal: 2, at: bestRarity, reward: { res: { copper: 150 } } },
+  { text: 'Beat Madame Patina', goal: 1, at: (s) => flag(s.bosses[1]), reward: { egg: 2 } },
+  { text: 'Open the Titanium Wreck', goal: 1, at: (s) => flag(zoneUnlocked(s, 2)), reward: { egg: 2 } },
+  { text: 'Own 15 robots', goal: 15, at: owned, reward: { res: { titanium: 100 } } },
+  { text: 'Beat Admiral Ironwake', goal: 1, at: (s) => flag(s.bosses[2]), reward: { egg: 3 } },
+  { text: 'Open the Plasma Graveyard', goal: 1, at: (s) => flag(zoneUnlocked(s, 3)), reward: { egg: 3 } },
+  { text: 'Own a Legendary robot', goal: 4, at: bestRarity, reward: { res: { plasma: 100 } } },
+  { text: 'Beat The Core Tyrant', goal: 1, at: (s) => flag(s.bosses[3]), reward: { egg: 3 } },
+  { text: 'Complete the catalog', goal: SPECIES.length, at: owned, reward: { egg: 3 } },
+];
+
+export function grant(state, reward) {
+  if (reward.res) for (const r of Object.keys(reward.res)) state.res[r] += reward.res[r];
+  if (reward.egg !== undefined) state.eggs[reward.egg]++;
+}
+
+export function questStatus(state) {
+  const q = QUESTS[state.quest];
+  if (!q) return null;
+  const at = Math.min(q.goal, q.at(state));
+  return { text: q.text, at, goal: q.goal, done: at >= q.goal, reward: q.reward, index: state.quest };
+}
+
+export function claimQuest(state) {
+  const q = questStatus(state);
+  if (!q || !q.done) return null;
+  grant(state, q.reward);
+  state.xp += 10;
+  state.quest++;
+  return q.reward;
+}
+
+export const MISSIONS = [
+  { id: 'hatch', text: 'Hatch 3 eggs', goal: 3, stat: 'hatched' },
+  { id: 'raid', text: 'Win 3 raids', goal: 3, stat: 'raidsWon' },
+  { id: 'tap', text: 'Salvage 100 times', goal: 100, stat: 'taps' },
+];
+
+export function missionStatus(state) {
+  if (!state.daily) return [];
+  return MISSIONS.map((m) => {
+    const at = Math.min(m.goal, state.stats[m.stat] - (state.daily.base[m.stat] || 0));
+    return { ...m, at, done: at >= m.goal, claimed: !!state.daily.claimed[m.id] };
+  });
+}
+
+// Each daily mission pays an egg from the best open zone.
+export function claimMission(state, id) {
+  const m = missionStatus(state).find((x) => x.id === id);
+  if (!m || !m.done || m.claimed) return null;
+  state.daily.claimed[id] = true;
+  const reward = { egg: maxZone(state) };
+  grant(state, reward);
+  return reward;
+}
+
+// One egg for every yard level gained.
+export function levelRewards(state) {
+  const { level } = yardLevel(state.xp);
+  const out = [];
+  while (state.rewardedLevel < level) {
+    state.rewardedLevel++;
+    const reward = { egg: maxZone(state) };
+    grant(state, reward);
+    out.push({ level: state.rewardedLevel, reward });
+  }
+  return out;
+}
+
+export function crateDue(state, now) {
+  return now >= state.crateAt;
+}
+
+export function skipCrate(state, now, rng = Math.random) {
+  state.crateAt = now + 120 + rng() * 120;
+}
+
+// A supply crate: a burst of scrap, a dig boost, or an egg.
+export function openCrate(state, now, rng = Math.random) {
+  skipCrate(state, now, rng);
+  state.stats.crates++;
+  const roll = rng();
+  if (roll < 0.15) {
+    const tier = maxZone(state);
+    state.eggs[tier]++;
+    return { kind: 'egg', tier };
+  }
+  if (roll < 0.4) {
+    state.boostUntil = Math.max(now, state.boostUntil) + 60;
+    return { kind: 'boost', seconds: 60 };
+  }
+  const rates = mineRates(state);
+  const res = {};
+  for (const r of RES) {
+    const n = Math.round(rates[r] * 90);
+    if (n > 0) res[r] = n;
+  }
+  res.tin = Math.max(res.tin || 0, 20 * yardLevel(state.xp).level);
+  grant(state, { res });
+  return { kind: 'res', res };
 }

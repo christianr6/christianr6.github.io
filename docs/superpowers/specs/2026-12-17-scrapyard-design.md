@@ -16,6 +16,13 @@
 - Robots hold a basic attack plus two learned moves, taught from chips.
 - Daily streak gives a free egg.
 
+## Reasons to keep playing
+- A goal bar always shows the next step and its reward (23 goals in order).
+- Three daily missions, an egg per yard level, and a daily streak egg.
+- Salvage combo and jackpots; a supply crate drifts past every 2 to 4 minutes.
+- Lucky hatch meter: a Rare or better is guaranteed within 10 hatches.
+- Sound, vibration and a suspense reveal on hatching. No purchases, ads or timers that punish leaving.
+
 ## Approaches considered
 1. **Static page, computer-run rivals (chosen):** works on GitHub Pages today, no accounts.
 2. **Real players via a hosted backend:** needed for true PvP, trading and leaderboards; deferred.
