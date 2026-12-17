@@ -2,6 +2,10 @@
 
 This is my home page! My name is Christian Resendez and I am a student at [Cal State Fullerton](http://www.fullerton.edu/) and my major is Computer Science.
 
+## Games
+
+* [Scrapyard](scrapyard/): collect robots, mine the junkyard, and raid rival yards for eggs.
+
 ## Computer Science Projects
 
 My GitHub page is http://github.com/christianr6
