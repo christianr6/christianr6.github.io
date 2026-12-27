@@ -1,0 +1,3879 @@
+{
+ "dataset": {
+  "name": "IBM AMLworld HI-Small (synthetic)",
+  "transactions": 5078345,
+  "laundering": 5177,
+  "accounts": 515088,
+  "labeled_rings": 370
+ },
+ "leak": {
+  "last_day_kept": "2022-09-10",
+  "dropped_transactions": 1108,
+  "dropped_laundering": 655,
+  "dropped_laundering_share": 0.5911552346570397
+ },
+ "split": {
+  "days": {
+   "2022-09-01": "train",
+   "2022-09-02": "train",
+   "2022-09-03": "train",
+   "2022-09-04": "train",
+   "2022-09-05": "train",
+   "2022-09-06": "train",
+   "2022-09-07": "valid",
+   "2022-09-08": "valid",
+   "2022-09-09": "test",
+   "2022-09-10": "test"
+  },
+  "train": {
+   "transactions": 3248921,
+   "laundering": 2530
+  },
+  "valid": {
+   "transactions": 965524,
+   "laundering": 1036
+  },
+  "test": {
+   "transactions": 862792,
+   "laundering": 956
+  }
+ },
+ "models": {
+  "raw": {
+   "features": 8,
+   "trees": 118,
+   "test": {
+    "average_precision": 0.07104429895562897,
+    "base_rate": 0.0011080306725143488,
+    "threshold": 0.05724243914981819,
+    "flagged": 1228,
+    "caught": 156,
+    "laundering": 956,
+    "precision": 0.1270358306188925,
+    "recall": 0.16317991631799164,
+    "f1": 0.14285714285714288
+   },
+   "valid": {
+    "average_precision": 0.07056386865541893,
+    "base_rate": 0.0010729924890525767,
+    "threshold": 0.05724243914981819,
+    "flagged": 1319,
+    "caught": 186,
+    "laundering": 1036,
+    "precision": 0.14101592115238817,
+    "recall": 0.17953667953667954,
+    "f1": 0.15796178343949044
+   },
+   "curve": [
+    {
+     "recall": 0.0,
+     "precision": 1.0
+    },
+    {
+     "recall": 0.01,
+     "precision": 0.3181818181818182
+    },
+    {
+     "recall": 0.02,
+     "precision": 0.2926829268292683
+    },
+    {
+     "recall": 0.03,
+     "precision": 0.2871287128712871
+    },
+    {
+     "recall": 0.04,
+     "precision": 0.27218934911242604
+    },
+    {
+     "recall": 0.05,
+     "precision": 0.2474747474747475
+    },
+    {
+     "recall": 0.06,
+     "precision": 0.24390243902439024
+    },
+    {
+     "recall": 0.07,
+     "precision": 0.22012578616352202
+    },
+    {
+     "recall": 0.08,
+     "precision": 0.19012345679012346
+    },
+    {
+     "recall": 0.09,
+     "precision": 0.1870967741935484
+    },
+    {
+     "recall": 0.1,
+     "precision": 0.1711229946524064
+    },
+    {
+     "recall": 0.11,
+     "precision": 0.15797317436661698
+    },
+    {
+     "recall": 0.12,
+     "precision": 0.1576158940397351
+    },
+    {
+     "recall": 0.13,
+     "precision": 0.15188335358444716
+    },
+    {
+     "recall": 0.14,
+     "precision": 0.1431451612903226
+    },
+    {
+     "recall": 0.15,
+     "precision": 0.14257425742574256
+    },
+    {
+     "recall": 0.16,
+     "precision": 0.13065755764304013
+    },
+    {
+     "recall": 0.17,
+     "precision": 0.12780790085205268
+    },
+    {
+     "recall": 0.18,
+     "precision": 0.12087912087912088
+    },
+    {
+     "recall": 0.19,
+     "precision": 0.1205298013245033
+    },
+    {
+     "recall": 0.2,
+     "precision": 0.11414982164090369
+    },
+    {
+     "recall": 0.21,
+     "precision": 0.10572916666666667
+    },
+    {
+     "recall": 0.22,
+     "precision": 0.09775126204681046
+    },
+    {
+     "recall": 0.23,
+     "precision": 0.09569377990430622
+    },
+    {
+     "recall": 0.24,
+     "precision": 0.0935720097640358
+    },
+    {
+     "recall": 0.25,
+     "precision": 0.09185242121445042
+    },
+    {
+     "recall": 0.26,
+     "precision": 0.08738203425375743
+    },
+    {
+     "recall": 0.27,
+     "precision": 0.08483870967741935
+    },
+    {
+     "recall": 0.28,
+     "precision": 0.08297480024585126
+    },
+    {
+     "recall": 0.29,
+     "precision": 0.0797598627787307
+    },
+    {
+     "recall": 0.3,
+     "precision": 0.07871878393051031
+    },
+    {
+     "recall": 0.31,
+     "precision": 0.07619291944586967
+    },
+    {
+     "recall": 0.32,
+     "precision": 0.07513330101793504
+    },
+    {
+     "recall": 0.33,
+     "precision": 0.07365310297794954
+    },
+    {
+     "recall": 0.34,
+     "precision": 0.07299107142857143
+    },
+    {
+     "recall": 0.35000000000000003,
+     "precision": 0.07038429406850459
+    },
+    {
+     "recall": 0.36,
+     "precision": 0.06537805571347356
+    },
+    {
+     "recall": 0.37,
+     "precision": 0.06387585709130278
+    },
+    {
+     "recall": 0.38,
+     "precision": 0.06018518518518518
+    },
+    {
+     "recall": 0.39,
+     "precision": 0.058244846970643346
+    },
+    {
+     "recall": 0.4,
+     "precision": 0.05595116988809766
+    },
+    {
+     "recall": 0.41000000000000003,
+     "precision": 0.054618921554967254
+    },
+    {
+     "recall": 0.42,
+     "precision": 0.05157813702848345
+    },
+    {
+     "recall": 0.43,
+     "precision": 0.050882531953743156
+    },
+    {
+     "recall": 0.44,
+     "precision": 0.04988151658767773
+    },
+    {
+     "recall": 0.45,
+     "precision": 0.04936014625228519
+    },
+    {
+     "recall": 0.46,
+     "precision": 0.04871597046180977
+    },
+    {
+     "recall": 0.47000000000000003,
+     "precision": 0.04760906040268456
+    },
+    {
+     "recall": 0.48,
+     "precision": 0.04605659241420831
+    },
+    {
+     "recall": 0.49,
+     "precision": 0.04474336958595688
+    },
+    {
+     "recall": 0.5,
+     "precision": 0.04400662861351501
+    },
+    {
+     "recall": 0.51,
+     "precision": 0.04205084015510556
+    },
+    {
+     "recall": 0.52,
+     "precision": 0.040019247734381265
+    },
+    {
+     "recall": 0.53,
+     "precision": 0.038817854681877345
+    },
+    {
+     "recall": 0.54,
+     "precision": 0.037627365356623
+    },
+    {
+     "recall": 0.55,
+     "precision": 0.03689156964511152
+    },
+    {
+     "recall": 0.56,
+     "precision": 0.036023926339135696
+    },
+    {
+     "recall": 0.5700000000000001,
+     "precision": 0.03533294505921181
+    },
+    {
+     "recall": 0.58,
+     "precision": 0.03315673551997143
+    },
+    {
+     "recall": 0.59,
+     "precision": 0.03255305688157819
+    },
+    {
+     "recall": 0.6,
+     "precision": 0.03125
+    },
+    {
+     "recall": 0.61,
+     "precision": 0.03014193548387097
+    },
+    {
+     "recall": 0.62,
+     "precision": 0.029001809556414144
+    },
+    {
+     "recall": 0.63,
+     "precision": 0.027964568937531884
+    },
+    {
+     "recall": 0.64,
+     "precision": 0.02754151478331308
+    },
+    {
+     "recall": 0.65,
+     "precision": 0.026753124060634688
+    },
+    {
+     "recall": 0.66,
+     "precision": 0.02563062697704599
+    },
+    {
+     "recall": 0.67,
+     "precision": 0.025083153981608295
+    },
+    {
+     "recall": 0.68,
+     "precision": 0.023175752413401477
+    },
+    {
+     "recall": 0.6900000000000001,
+     "precision": 0.02241361771387881
+    },
+    {
+     "recall": 0.7000000000000001,
+     "precision": 0.021671626342347004
+    },
+    {
+     "recall": 0.71,
+     "precision": 0.021033393222229108
+    },
+    {
+     "recall": 0.72,
+     "precision": 0.020622243413994518
+    },
+    {
+     "recall": 0.73,
+     "precision": 0.02038730028916085
+    },
+    {
+     "recall": 0.74,
+     "precision": 0.02008271017448448
+    },
+    {
+     "recall": 0.75,
+     "precision": 0.01960837936881256
+    },
+    {
+     "recall": 0.76,
+     "precision": 0.018967361527824883
+    },
+    {
+     "recall": 0.77,
+     "precision": 0.018502246880727036
+    },
+    {
+     "recall": 0.78,
+     "precision": 0.01797330506432805
+    },
+    {
+     "recall": 0.79,
+     "precision": 0.01717869478276677
+    },
+    {
+     "recall": 0.8,
+     "precision": 0.016710718888573364
+    },
+    {
+     "recall": 0.81,
+     "precision": 0.015675249287028983
+    },
+    {
+     "recall": 0.8200000000000001,
+     "precision": 0.01486307837582625
+    },
+    {
+     "recall": 0.8300000000000001,
+     "precision": 0.013925427058121996
+    },
+    {
+     "recall": 0.84,
+     "precision": 0.012541923406910538
+    },
+    {
+     "recall": 0.85,
+     "precision": 0.011876415163245928
+    },
+    {
+     "recall": 0.86,
+     "precision": 0.010912514253891644
+    },
+    {
+     "recall": 0.87,
+     "precision": 0.009513137734684077
+    },
+    {
+     "recall": 0.88,
+     "precision": 0.006161276159812674
+    },
+    {
+     "recall": 0.89,
+     "precision": 0.004948019629276461
+    },
+    {
+     "recall": 0.9,
+     "precision": 0.004059080601743378
+    },
+    {
+     "recall": 0.91,
+     "precision": 0.0031140939597315434
+    },
+    {
+     "recall": 0.92,
+     "precision": 0.0025495791745737423
+    },
+    {
+     "recall": 0.93,
+     "precision": 0.002192490842039657
+    },
+    {
+     "recall": 0.9400000000000001,
+     "precision": 0.0019858494421287247
+    },
+    {
+     "recall": 0.9500000000000001,
+     "precision": 0.0018158863083370957
+    },
+    {
+     "recall": 0.96,
+     "precision": 0.0016694885509093984
+    },
+    {
+     "recall": 0.97,
+     "precision": 0.00150037751955907
+    },
+    {
+     "recall": 0.98,
+     "precision": 0.0013692864804514993
+    },
+    {
+     "recall": 0.99,
+     "precision": 0.0012689046016885676
+    },
+    {
+     "recall": 1.0,
+     "precision": 0.0011685213071793168
+    }
+   ],
+   "importance": [
+    {
+     "feature": "payment_format",
+     "share_of_gain": 0.48267639336602897
+    },
+    {
+     "feature": "log_amount",
+     "share_of_gain": 0.31905627233729295
+    },
+    {
+     "feature": "hour",
+     "share_of_gain": 0.0874829870710798
+    },
+    {
+     "feature": "self_transfer",
+     "share_of_gain": 0.04565166515503046
+    },
+    {
+     "feature": "payment_currency",
+     "share_of_gain": 0.026882548785901607
+    },
+    {
+     "feature": "receiving_currency",
+     "share_of_gain": 0.015451808195520675
+    },
+    {
+     "feature": "cross_currency",
+     "share_of_gain": 0.012061536265702114
+    },
+    {
+     "feature": "same_bank",
+     "share_of_gain": 0.010736788823443413
+    }
+   ]
+  },
+  "graph": {
+   "features": 27,
+   "trees": 203,
+   "test": {
+    "average_precision": 0.5640229090603,
+    "base_rate": 0.0011080306725143488,
+    "threshold": 0.315738108108449,
+    "flagged": 488,
+    "caught": 428,
+    "laundering": 956,
+    "precision": 0.8770491803278688,
+    "recall": 0.4476987447698745,
+    "f1": 0.592797783933518
+   },
+   "valid": {
+    "average_precision": 0.614049236247792,
+    "base_rate": 0.0010729924890525767,
+    "threshold": 0.315738108108449,
+    "flagged": 588,
+    "caught": 535,
+    "laundering": 1036,
+    "precision": 0.9098639455782312,
+    "recall": 0.5164092664092664,
+    "f1": 0.6588669950738916
+   },
+   "curve": [
+    {
+     "recall": 0.0,
+     "precision": 1.0
+    },
+    {
+     "recall": 0.01,
+     "precision": 1.0
+    },
+    {
+     "recall": 0.02,
+     "precision": 1.0
+    },
+    {
+     "recall": 0.03,
+     "precision": 1.0
+    },
+    {
+     "recall": 0.04,
+     "precision": 1.0
+    },
+    {
+     "recall": 0.05,
+     "precision": 1.0
+    },
+    {
+     "recall": 0.06,
+     "precision": 1.0
+    },
+    {
+     "recall": 0.07,
+     "precision": 1.0
+    },
+    {
+     "recall": 0.08,
+     "precision": 1.0
+    },
+    {
+     "recall": 0.09,
+     "precision": 1.0
+    },
+    {
+     "recall": 0.1,
+     "precision": 1.0
+    },
+    {
+     "recall": 0.11,
+     "precision": 1.0
+    },
+    {
+     "recall": 0.12,
+     "precision": 1.0
+    },
+    {
+     "recall": 0.13,
+     "precision": 1.0
+    },
+    {
+     "recall": 0.14,
+     "precision": 1.0
+    },
+    {
+     "recall": 0.15,
+     "precision": 1.0
+    },
+    {
+     "recall": 0.16,
+     "precision": 1.0
+    },
+    {
+     "recall": 0.17,
+     "precision": 1.0
+    },
+    {
+     "recall": 0.18,
+     "precision": 1.0
+    },
+    {
+     "recall": 0.19,
+     "precision": 1.0
+    },
+    {
+     "recall": 0.2,
+     "precision": 1.0
+    },
+    {
+     "recall": 0.21,
+     "precision": 1.0
+    },
+    {
+     "recall": 0.22,
+     "precision": 1.0
+    },
+    {
+     "recall": 0.23,
+     "precision": 1.0
+    },
+    {
+     "recall": 0.24,
+     "precision": 1.0
+    },
+    {
+     "recall": 0.25,
+     "precision": 1.0
+    },
+    {
+     "recall": 0.26,
+     "precision": 1.0
+    },
+    {
+     "recall": 0.27,
+     "precision": 1.0
+    },
+    {
+     "recall": 0.28,
+     "precision": 1.0
+    },
+    {
+     "recall": 0.29,
+     "precision": 1.0
+    },
+    {
+     "recall": 0.3,
+     "precision": 0.9966329966329966
+    },
+    {
+     "recall": 0.31,
+     "precision": 0.9933333333333333
+    },
+    {
+     "recall": 0.32,
+     "precision": 0.9873417721518988
+    },
+    {
+     "recall": 0.33,
+     "precision": 0.9851632047477745
+    },
+    {
+     "recall": 0.34,
+     "precision": 0.9851632047477745
+    },
+    {
+     "recall": 0.35000000000000003,
+     "precision": 0.9768115942028985
+    },
+    {
+     "recall": 0.36,
+     "precision": 0.9725274725274725
+    },
+    {
+     "recall": 0.37,
+     "precision": 0.9725274725274725
+    },
+    {
+     "recall": 0.38,
+     "precision": 0.963254593175853
+    },
+    {
+     "recall": 0.39,
+     "precision": 0.959493670886076
+    },
+    {
+     "recall": 0.4,
+     "precision": 0.9504950495049505
+    },
+    {
+     "recall": 0.41000000000000003,
+     "precision": 0.9447115384615384
+    },
+    {
+     "recall": 0.42,
+     "precision": 0.926605504587156
+    },
+    {
+     "recall": 0.43,
+     "precision": 0.9177777777777778
+    },
+    {
+     "recall": 0.44,
+     "precision": 0.8966244725738397
+    },
+    {
+     "recall": 0.45,
+     "precision": 0.8707070707070707
+    },
+    {
+     "recall": 0.46,
+     "precision": 0.8516377649325626
+    },
+    {
+     "recall": 0.47000000000000003,
+     "precision": 0.8211678832116789
+    },
+    {
+     "recall": 0.48,
+     "precision": 0.7819420783645656
+    },
+    {
+     "recall": 0.49,
+     "precision": 0.7588996763754046
+    },
+    {
+     "recall": 0.5,
+     "precision": 0.718562874251497
+    },
+    {
+     "recall": 0.51,
+     "precision": 0.6991404011461319
+    },
+    {
+     "recall": 0.52,
+     "precision": 0.6720647773279352
+    },
+    {
+     "recall": 0.53,
+     "precision": 0.6042908224076281
+    },
+    {
+     "recall": 0.54,
+     "precision": 0.543455497382199
+    },
+    {
+     "recall": 0.55,
+     "precision": 0.4570685169124024
+    },
+    {
+     "recall": 0.56,
+     "precision": 0.4227129337539432
+    },
+    {
+     "recall": 0.5700000000000001,
+     "precision": 0.37742382271468145
+    },
+    {
+     "recall": 0.58,
+     "precision": 0.31662870159453305
+    },
+    {
+     "recall": 0.59,
+     "precision": 0.29768177028451
+    },
+    {
+     "recall": 0.6,
+     "precision": 0.2759117082533589
+    },
+    {
+     "recall": 0.61,
+     "precision": 0.2536924413553432
+    },
+    {
+     "recall": 0.62,
+     "precision": 0.2303218301667313
+    },
+    {
+     "recall": 0.63,
+     "precision": 0.215203426124197
+    },
+    {
+     "recall": 0.64,
+     "precision": 0.19584
+    },
+    {
+     "recall": 0.65,
+     "precision": 0.16938553561718325
+    },
+    {
+     "recall": 0.66,
+     "precision": 0.16216910819840658
+    },
+    {
+     "recall": 0.67,
+     "precision": 0.15573372206025268
+    },
+    {
+     "recall": 0.68,
+     "precision": 0.13650660515831411
+    },
+    {
+     "recall": 0.6900000000000001,
+     "precision": 0.12862989670629507
+    },
+    {
+     "recall": 0.7000000000000001,
+     "precision": 0.12017937219730941
+    },
+    {
+     "recall": 0.71,
+     "precision": 0.11417521439381201
+    },
+    {
+     "recall": 0.72,
+     "precision": 0.1070041931977015
+    },
+    {
+     "recall": 0.73,
+     "precision": 0.09850409257691223
+    },
+    {
+     "recall": 0.74,
+     "precision": 0.0878085079995039
+    },
+    {
+     "recall": 0.75,
+     "precision": 0.08085250338294993
+    },
+    {
+     "recall": 0.76,
+     "precision": 0.07677685077621713
+    },
+    {
+     "recall": 0.77,
+     "precision": 0.07098141192333622
+    },
+    {
+     "recall": 0.78,
+     "precision": 0.06689383070301291
+    },
+    {
+     "recall": 0.79,
+     "precision": 0.06210517679875297
+    },
+    {
+     "recall": 0.8,
+     "precision": 0.0582280407976861
+    },
+    {
+     "recall": 0.81,
+     "precision": 0.05350362443907491
+    },
+    {
+     "recall": 0.8200000000000001,
+     "precision": 0.04644695580143187
+    },
+    {
+     "recall": 0.8300000000000001,
+     "precision": 0.0400302495588606
+    },
+    {
+     "recall": 0.84,
+     "precision": 0.03162615057823932
+    },
+    {
+     "recall": 0.85,
+     "precision": 0.027116269761857114
+    },
+    {
+     "recall": 0.86,
+     "precision": 0.024404708952347063
+    },
+    {
+     "recall": 0.87,
+     "precision": 0.02086258776328987
+    },
+    {
+     "recall": 0.88,
+     "precision": 0.01748084788340565
+    },
+    {
+     "recall": 0.89,
+     "precision": 0.01646608103401571
+    },
+    {
+     "recall": 0.9,
+     "precision": 0.015164057133799468
+    },
+    {
+     "recall": 0.91,
+     "precision": 0.014503613414593532
+    },
+    {
+     "recall": 0.92,
+     "precision": 0.013385455485755137
+    },
+    {
+     "recall": 0.93,
+     "precision": 0.01239726981473743
+    },
+    {
+     "recall": 0.9400000000000001,
+     "precision": 0.011558092593306849
+    },
+    {
+     "recall": 0.9500000000000001,
+     "precision": 0.010815891864878692
+    },
+    {
+     "recall": 0.96,
+     "precision": 0.010196714392029235
+    },
+    {
+     "recall": 0.97,
+     "precision": 0.00894298009682625
+    },
+    {
+     "recall": 0.98,
+     "precision": 0.008511527351343496
+    },
+    {
+     "recall": 0.99,
+     "precision": 0.007079064488186624
+    },
+    {
+     "recall": 1.0,
+     "precision": 0.0032935648015765015
+    }
+   ],
+   "importance": [
+    {
+     "feature": "src_out_degree",
+     "share_of_gain": 0.2038568153708122
+    },
+    {
+     "feature": "pair_txn",
+     "share_of_gain": 0.14439591339013844
+    },
+    {
+     "feature": "src_in_txn",
+     "share_of_gain": 0.1241995007255945
+    },
+    {
+     "feature": "payment_format",
+     "share_of_gain": 0.085194136210417
+    },
+    {
+     "feature": "src_gap_prev_out",
+     "share_of_gain": 0.055901882838096696
+    },
+    {
+     "feature": "log_amount",
+     "share_of_gain": 0.040896558720520275
+    },
+    {
+     "feature": "dst_in_txn",
+     "share_of_gain": 0.035770018961636854
+    },
+    {
+     "feature": "src_out_24h",
+     "share_of_gain": 0.03292098975099548
+    },
+    {
+     "feature": "dst_relay_ratio",
+     "share_of_gain": 0.03188039548361335
+    },
+    {
+     "feature": "reciprocal",
+     "share_of_gain": 0.028545952091292872
+    },
+    {
+     "feature": "src_in_degree",
+     "share_of_gain": 0.026744298524292644
+    },
+    {
+     "feature": "src_relay_ratio",
+     "share_of_gain": 0.026235148299817507
+    },
+    {
+     "feature": "dst_in_degree",
+     "share_of_gain": 0.02611888653618765
+    },
+    {
+     "feature": "src_gap_last_in",
+     "share_of_gain": 0.023632868080419277
+    },
+    {
+     "feature": "hour",
+     "share_of_gain": 0.015325122786086732
+    }
+   ]
+  }
+ },
+ "rings": {
+  "suspected": 82,
+  "mostly_laundering": 81,
+  "largest_accounts": 18,
+  "labeled_in_test": 86,
+  "labeled_caught": 75,
+  "by_kind": [
+   {
+    "kind": "BIPARTITE",
+    "rings": 6,
+    "caught": 6,
+    "mean_share_flagged": 0.7087301587301588,
+    "caught_share": 1.0
+   },
+   {
+    "kind": "FAN-IN",
+    "rings": 10,
+    "caught": 10,
+    "mean_share_flagged": 0.6983333333333334,
+    "caught_share": 1.0
+   },
+   {
+    "kind": "GATHER-SCATTER",
+    "rings": 21,
+    "caught": 19,
+    "mean_share_flagged": 0.7452380952380953,
+    "caught_share": 0.9047619047619048
+   },
+   {
+    "kind": "FAN-OUT",
+    "rings": 10,
+    "caught": 9,
+    "mean_share_flagged": 0.8666666666666666,
+    "caught_share": 0.9
+   },
+   {
+    "kind": "STACK",
+    "rings": 10,
+    "caught": 9,
+    "mean_share_flagged": 0.6601406926406926,
+    "caught_share": 0.9
+   },
+   {
+    "kind": "CYCLE",
+    "rings": 7,
+    "caught": 6,
+    "mean_share_flagged": 0.7163265306122449,
+    "caught_share": 0.8571428571428571
+   },
+   {
+    "kind": "SCATTER-GATHER",
+    "rings": 13,
+    "caught": 10,
+    "mean_share_flagged": 0.759110334110334,
+    "caught_share": 0.7692307692307693
+   },
+   {
+    "kind": "RANDOM",
+    "rings": 9,
+    "caught": 6,
+    "mean_share_flagged": 0.6018518518518517,
+    "caught_share": 0.6666666666666666
+   }
+  ],
+  "examples": [
+   {
+    "ring": 0,
+    "accounts": 18,
+    "transactions": 19,
+    "laundering": 19,
+    "purity": 1.0,
+    "labeled_as": [
+     "CYCLE",
+     "FAN-OUT",
+     "GATHER-SCATTER",
+     "RANDOM",
+     "SCATTER-GATHER"
+    ],
+    "edges": [
+     {
+      "from": "0121_8000E1590",
+      "to": "0118_811B9B110",
+      "time": "2022-09-09 05:08:00",
+      "amount": 36842.42,
+      "currency": "Saudi Riyal",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9622520882003098
+     },
+     {
+      "from": "0222_811D80C30",
+      "to": "0118_811B9B110",
+      "time": "2022-09-09 05:13:00",
+      "amount": 17644.15,
+      "currency": "Saudi Riyal",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.8871274102674527
+     },
+     {
+      "from": "0121_8000E1590",
+      "to": "0223_811A65E30",
+      "time": "2022-09-09 07:51:00",
+      "amount": 62690.22,
+      "currency": "Saudi Riyal",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9813790866741079
+     },
+     {
+      "from": "0223_811A4DBD0",
+      "to": "0118_811B9B110",
+      "time": "2022-09-09 12:28:00",
+      "amount": 44646.93,
+      "currency": "Saudi Riyal",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9129004126165957
+     },
+     {
+      "from": "0118_811B9B110",
+      "to": "0118_811B6E170",
+      "time": "2022-09-09 15:13:00",
+      "amount": 18120.53,
+      "currency": "Saudi Riyal",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.40819427041513073
+     },
+     {
+      "from": "0118_811A67510",
+      "to": "0251264_812D1B280",
+      "time": "2022-09-09 23:14:00",
+      "amount": 49167.87,
+      "currency": "Saudi Riyal",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9253483850633643
+     },
+     {
+      "from": "0121_8000E1590",
+      "to": "0223_811A00890",
+      "time": "2022-09-10 00:26:00",
+      "amount": 51609.52,
+      "currency": "Saudi Riyal",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9876016469870011
+     },
+     {
+      "from": "0119_811DCA9B0",
+      "to": "0118_811B6E170",
+      "time": "2022-09-10 05:18:00",
+      "amount": 12859.38,
+      "currency": "Saudi Riyal",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.6663605323157132
+     },
+     {
+      "from": "0119_8000DB3C0",
+      "to": "0118_811B6E170",
+      "time": "2022-09-10 08:42:00",
+      "amount": 70201.27,
+      "currency": "Saudi Riyal",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.3792286294354696
+     },
+     {
+      "from": "0251264_812D1B280",
+      "to": "0148016_811FCA7B0",
+      "time": "2022-09-10 08:44:00",
+      "amount": 48868.46,
+      "currency": "Saudi Riyal",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.8995366471271626
+     },
+     {
+      "from": "0121_8000E1590",
+      "to": "0118_811A67510",
+      "time": "2022-09-10 10:40:00",
+      "amount": 28119.68,
+      "currency": "Saudi Riyal",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9869420890610354
+     },
+     {
+      "from": "0118_811A67510",
+      "to": "0119_81235E8B0",
+      "time": "2022-09-10 11:00:00",
+      "amount": 45385.21,
+      "currency": "Saudi Riyal",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.83524677420759
+     },
+     {
+      "from": "0118_811B6E170",
+      "to": "0118_812D06150",
+      "time": "2022-09-10 11:13:00",
+      "amount": 19756.19,
+      "currency": "Saudi Riyal",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.4705391605729453
+     },
+     {
+      "from": "0222_811D80C30",
+      "to": "0118_811B6E170",
+      "time": "2022-09-10 13:02:00",
+      "amount": 35150.22,
+      "currency": "Saudi Riyal",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.7571875274780552
+     },
+     {
+      "from": "0148016_811FCA7B0",
+      "to": "0223_811EDA940",
+      "time": "2022-09-10 14:21:00",
+      "amount": 49149.32,
+      "currency": "Saudi Riyal",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.5711402510560373
+     },
+     {
+      "from": "0223_811A4DBD0",
+      "to": "0223_811A65E30",
+      "time": "2022-09-10 15:21:00",
+      "amount": 73798.52,
+      "currency": "Saudi Riyal",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.8183816445210536
+     },
+     {
+      "from": "0118_812D06150",
+      "to": "0223_8119F8CC0",
+      "time": "2022-09-10 16:55:00",
+      "amount": 19250.39,
+      "currency": "Saudi Riyal",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.48604110532887257
+     },
+     {
+      "from": "0222_800051110",
+      "to": "0249118_814965B00",
+      "time": "2022-09-10 18:23:00",
+      "amount": 14131.83,
+      "currency": "Saudi Riyal",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.663453309059243
+     },
+     {
+      "from": "0249118_814965B00",
+      "to": "0119_8000DB3C0",
+      "time": "2022-09-10 19:56:00",
+      "amount": 14803.58,
+      "currency": "Saudi Riyal",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9432597192440096
+     }
+    ]
+   },
+   {
+    "ring": 1,
+    "accounts": 12,
+    "transactions": 11,
+    "laundering": 11,
+    "purity": 1.0,
+    "labeled_as": [
+     "SCATTER-GATHER"
+    ],
+    "edges": [
+     {
+      "from": "013862_8078765D0",
+      "to": "021918_80211A0E0",
+      "time": "2022-09-09 08:46:00",
+      "amount": 14172.64,
+      "currency": "Euro",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9923576746715709
+     },
+     {
+      "from": "013862_8078765D0",
+      "to": "023_8007EF950",
+      "time": "2022-09-09 09:55:00",
+      "amount": 15461.79,
+      "currency": "Euro",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9961631627043447
+     },
+     {
+      "from": "013862_8078765D0",
+      "to": "0010441_8046D5A70",
+      "time": "2022-09-09 11:54:00",
+      "amount": 3509.8,
+      "currency": "Euro",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.971500252756136
+     },
+     {
+      "from": "013862_8078765D0",
+      "to": "0116_80EB726B0",
+      "time": "2022-09-09 15:17:00",
+      "amount": 5508.41,
+      "currency": "Swiss Franc",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9791217634393355
+     },
+     {
+      "from": "013862_8078765D0",
+      "to": "0221891_80D328960",
+      "time": "2022-09-09 19:06:00",
+      "amount": 6615.83,
+      "currency": "US Dollar",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9910091159865894
+     },
+     {
+      "from": "013862_8078765D0",
+      "to": "0039775_80F224D00",
+      "time": "2022-09-09 20:20:00",
+      "amount": 15354.85,
+      "currency": "Swiss Franc",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9944021505361801
+     },
+     {
+      "from": "013862_8078765D0",
+      "to": "015723_80273FB80",
+      "time": "2022-09-09 21:34:00",
+      "amount": 7233.98,
+      "currency": "US Dollar",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.987806042368755
+     },
+     {
+      "from": "013862_8078765D0",
+      "to": "01674_8003E5BD0",
+      "time": "2022-09-10 00:52:00",
+      "amount": 17108.43,
+      "currency": "US Dollar",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9917152945707186
+     },
+     {
+      "from": "013862_8078765D0",
+      "to": "024_803D94320",
+      "time": "2022-09-10 12:13:00",
+      "amount": 1538506.72,
+      "currency": "Yen",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9551223032544742
+     },
+     {
+      "from": "013862_8078765D0",
+      "to": "013145_80BC14260",
+      "time": "2022-09-10 14:10:00",
+      "amount": 18810.17,
+      "currency": "US Dollar",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9843422450436989
+     },
+     {
+      "from": "013862_8078765D0",
+      "to": "0014387_80D519890",
+      "time": "2022-09-10 17:13:00",
+      "amount": 11516.81,
+      "currency": "US Dollar",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9934308662563288
+     }
+    ]
+   },
+   {
+    "ring": 2,
+    "accounts": 11,
+    "transactions": 10,
+    "laundering": 10,
+    "purity": 1.0,
+    "labeled_as": [
+     "GATHER-SCATTER"
+    ],
+    "edges": [
+     {
+      "from": "00795_802E15100",
+      "to": "011_800924840",
+      "time": "2022-09-09 11:12:00",
+      "amount": 1099.53,
+      "currency": "Euro",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.6988417995446924
+     },
+     {
+      "from": "0033739_80C7F3EF0",
+      "to": "011_800924840",
+      "time": "2022-09-09 12:36:00",
+      "amount": 5223.87,
+      "currency": "Euro",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.991058646395719
+     },
+     {
+      "from": "003698_80AE9A7B0",
+      "to": "011_800924840",
+      "time": "2022-09-09 21:08:00",
+      "amount": 10054.02,
+      "currency": "Euro",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9963980194484525
+     },
+     {
+      "from": "011_800924840",
+      "to": "013145_80F959CD0",
+      "time": "2022-09-10 07:53:00",
+      "amount": 7731.45,
+      "currency": "US Dollar",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.776035169999974
+     },
+     {
+      "from": "01362_8037951D0",
+      "to": "011_800924840",
+      "time": "2022-09-10 09:52:00",
+      "amount": 1209.8,
+      "currency": "Euro",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9828895746394894
+     },
+     {
+      "from": "0222965_80EFDDBB0",
+      "to": "011_800924840",
+      "time": "2022-09-10 10:46:00",
+      "amount": 16418.79,
+      "currency": "Euro",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.46867069577538195
+     },
+     {
+      "from": "011_800924840",
+      "to": "011107_8008A24F0",
+      "time": "2022-09-10 11:35:00",
+      "amount": 6656.83,
+      "currency": "US Dollar",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.613079546588228
+     },
+     {
+      "from": "011852_800EFDCD0",
+      "to": "011_800924840",
+      "time": "2022-09-10 12:28:00",
+      "amount": 9233.71,
+      "currency": "Euro",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.4030662822362459
+     },
+     {
+      "from": "011_800924840",
+      "to": "01588_8003BB5F0",
+      "time": "2022-09-10 16:01:00",
+      "amount": 10262.61,
+      "currency": "US Dollar",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.5236996081175427
+     },
+     {
+      "from": "0110_80CE474D0",
+      "to": "011_800924840",
+      "time": "2022-09-10 16:47:00",
+      "amount": 12571.8,
+      "currency": "Euro",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9937892373279306
+     }
+    ]
+   },
+   {
+    "ring": 3,
+    "accounts": 10,
+    "transactions": 9,
+    "laundering": 9,
+    "purity": 1.0,
+    "labeled_as": [
+     "SCATTER-GATHER"
+    ],
+    "edges": [
+     {
+      "from": "004403_802555EE0",
+      "to": "0015085_81121FAB0",
+      "time": "2022-09-09 11:13:00",
+      "amount": 13717.1,
+      "currency": "US Dollar",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9439101368163384
+     },
+     {
+      "from": "0222697_8087F4940",
+      "to": "0015085_81121FAB0",
+      "time": "2022-09-09 15:58:00",
+      "amount": 17049.76,
+      "currency": "US Dollar",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9964502028177277
+     },
+     {
+      "from": "0225454_80974CBF0",
+      "to": "0015085_81121FAB0",
+      "time": "2022-09-09 18:14:00",
+      "amount": 10586.64,
+      "currency": "US Dollar",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.5730953299352562
+     },
+     {
+      "from": "0012803_80C815B70",
+      "to": "0015085_81121FAB0",
+      "time": "2022-09-09 19:45:00",
+      "amount": 11932.17,
+      "currency": "US Dollar",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.6059385133385916
+     },
+     {
+      "from": "013327_8021BC810",
+      "to": "0015085_81121FAB0",
+      "time": "2022-09-10 05:37:00",
+      "amount": 9719.5,
+      "currency": "US Dollar",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9888083885480771
+     },
+     {
+      "from": "0021615_80B0F1830",
+      "to": "0015085_81121FAB0",
+      "time": "2022-09-10 07:57:00",
+      "amount": 16280.79,
+      "currency": "US Dollar",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9967120027643334
+     },
+     {
+      "from": "003149_80156DE70",
+      "to": "0015085_81121FAB0",
+      "time": "2022-09-10 09:45:00",
+      "amount": 16530.28,
+      "currency": "US Dollar",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9644628132517324
+     },
+     {
+      "from": "0228054_80A49BA50",
+      "to": "0015085_81121FAB0",
+      "time": "2022-09-10 10:20:00",
+      "amount": 5814.03,
+      "currency": "US Dollar",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9942908720174222
+     },
+     {
+      "from": "0147241_812A129E0",
+      "to": "0015085_81121FAB0",
+      "time": "2022-09-10 12:19:00",
+      "amount": 12843.25,
+      "currency": "US Dollar",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.8850801963222712
+     }
+    ]
+   },
+   {
+    "ring": 4,
+    "accounts": 10,
+    "transactions": 9,
+    "laundering": 9,
+    "purity": 1.0,
+    "labeled_as": [
+     "GATHER-SCATTER"
+    ],
+    "edges": [
+     {
+      "from": "021749_80154AAF0",
+      "to": "001299_80142A910",
+      "time": "2022-09-09 15:08:00",
+      "amount": 996.41,
+      "currency": "Euro",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9803196966896243
+     },
+     {
+      "from": "021749_80154AAF0",
+      "to": "013264_80251B440",
+      "time": "2022-09-09 16:13:00",
+      "amount": 3536.88,
+      "currency": "US Dollar",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9841586394259978
+     },
+     {
+      "from": "021749_80154AAF0",
+      "to": "015010_801EE5CA0",
+      "time": "2022-09-09 18:18:00",
+      "amount": 15839.9,
+      "currency": "Euro",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9874311505992618
+     },
+     {
+      "from": "021749_80154AAF0",
+      "to": "011974_80192CF70",
+      "time": "2022-09-10 04:23:00",
+      "amount": 19848.07,
+      "currency": "US Dollar",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9913380617819718
+     },
+     {
+      "from": "021749_80154AAF0",
+      "to": "001501_800C5D910",
+      "time": "2022-09-10 11:09:00",
+      "amount": 9612.33,
+      "currency": "Euro",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9827245847088066
+     },
+     {
+      "from": "021749_80154AAF0",
+      "to": "001686_801AB4E60",
+      "time": "2022-09-10 12:17:00",
+      "amount": 1168.53,
+      "currency": "US Dollar",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9771022600181243
+     },
+     {
+      "from": "021749_80154AAF0",
+      "to": "0015_8000A7C40",
+      "time": "2022-09-10 13:17:00",
+      "amount": 2103.57,
+      "currency": "Australian Dollar",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.969143429158965
+     },
+     {
+      "from": "021749_80154AAF0",
+      "to": "01674_801A1CF90",
+      "time": "2022-09-10 17:44:00",
+      "amount": 3271.18,
+      "currency": "US Dollar",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9434648022640886
+     },
+     {
+      "from": "021749_80154AAF0",
+      "to": "003_800E1A2C0",
+      "time": "2022-09-10 19:49:00",
+      "amount": 29925.28,
+      "currency": "Yuan",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9738069595671923
+     }
+    ]
+   },
+   {
+    "ring": 5,
+    "accounts": 9,
+    "transactions": 8,
+    "laundering": 8,
+    "purity": 1.0,
+    "labeled_as": [
+     "FAN-OUT"
+    ],
+    "edges": [
+     {
+      "from": "021611_808D6F2D0",
+      "to": "0122047_808157020",
+      "time": "2022-09-09 01:10:00",
+      "amount": 8694.32,
+      "currency": "UK Pound",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.8925348685322366
+     },
+     {
+      "from": "021611_808D6F2D0",
+      "to": "001299_80B5B1FA0",
+      "time": "2022-09-09 12:12:00",
+      "amount": 15690.03,
+      "currency": "Euro",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.984727995855541
+     },
+     {
+      "from": "021611_808D6F2D0",
+      "to": "0010656_803ECD370",
+      "time": "2022-09-09 16:13:00",
+      "amount": 1682320.07,
+      "currency": "Yen",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9542841083139945
+     },
+     {
+      "from": "021611_808D6F2D0",
+      "to": "007548_80FBB04F0",
+      "time": "2022-09-10 02:15:00",
+      "amount": 9302.75,
+      "currency": "Euro",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9806131086096034
+     },
+     {
+      "from": "021611_808D6F2D0",
+      "to": "0116_80E4F94A0",
+      "time": "2022-09-10 06:11:00",
+      "amount": 15190.56,
+      "currency": "Swiss Franc",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.961499486707993
+     },
+     {
+      "from": "021611_808D6F2D0",
+      "to": "0111326_807759540",
+      "time": "2022-09-10 15:50:00",
+      "amount": 14661.88,
+      "currency": "Euro",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9751200160552758
+     },
+     {
+      "from": "021611_808D6F2D0",
+      "to": "0010_80639B830",
+      "time": "2022-09-10 16:28:00",
+      "amount": 160301.32,
+      "currency": "Ruble",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9661723691867702
+     },
+     {
+      "from": "021611_808D6F2D0",
+      "to": "0016649_806238AD0",
+      "time": "2022-09-10 23:31:00",
+      "amount": 746439.72,
+      "currency": "Ruble",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9022276577681608
+     }
+    ]
+   },
+   {
+    "ring": 6,
+    "accounts": 9,
+    "transactions": 8,
+    "laundering": 8,
+    "purity": 1.0,
+    "labeled_as": [
+     "SCATTER-GATHER"
+    ],
+    "edges": [
+     {
+      "from": "007548_8040AE4F0",
+      "to": "0115915_80C136480",
+      "time": "2022-09-10 02:46:00",
+      "amount": 2232050.16,
+      "currency": "US Dollar",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9291290088816964
+     },
+     {
+      "from": "007548_8040AE4F0",
+      "to": "002845_80C95D120",
+      "time": "2022-09-10 10:49:00",
+      "amount": 5925.62,
+      "currency": "US Dollar",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9704296090402086
+     },
+     {
+      "from": "007548_8040AE4F0",
+      "to": "00220_80AE6EAD0",
+      "time": "2022-09-10 11:14:00",
+      "amount": 19841.51,
+      "currency": "US Dollar",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9655285837437453
+     },
+     {
+      "from": "007548_8040AE4F0",
+      "to": "014663_8056D24A0",
+      "time": "2022-09-10 12:03:00",
+      "amount": 13478.31,
+      "currency": "Euro",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9793522822647142
+     },
+     {
+      "from": "007548_8040AE4F0",
+      "to": "0012_80A42A870",
+      "time": "2022-09-10 13:17:00",
+      "amount": 266245.77,
+      "currency": "Mexican Peso",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.8917657543574274
+     },
+     {
+      "from": "007548_8040AE4F0",
+      "to": "0125699_80A716810",
+      "time": "2022-09-10 14:21:00",
+      "amount": 6117.71,
+      "currency": "US Dollar",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9775806304662688
+     },
+     {
+      "from": "007548_8040AE4F0",
+      "to": "016643_803C62630",
+      "time": "2022-09-10 17:36:00",
+      "amount": 12613.68,
+      "currency": "Euro",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9797135464315614
+     },
+     {
+      "from": "007548_8040AE4F0",
+      "to": "0213137_8062E7A30",
+      "time": "2022-09-10 22:22:00",
+      "amount": 13291.54,
+      "currency": "Euro",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9774160714092227
+     }
+    ]
+   },
+   {
+    "ring": 7,
+    "accounts": 8,
+    "transactions": 7,
+    "laundering": 7,
+    "purity": 1.0,
+    "labeled_as": [
+     "SCATTER-GATHER"
+    ],
+    "edges": [
+     {
+      "from": "0015040_8111CA220",
+      "to": "0111443_807A67850",
+      "time": "2022-09-09 11:49:00",
+      "amount": 3169.08,
+      "currency": "US Dollar",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.6642637762051956
+     },
+     {
+      "from": "0015040_8111CA220",
+      "to": "0020822_808F66DC0",
+      "time": "2022-09-09 13:15:00",
+      "amount": 51424.51,
+      "currency": "Yuan",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.8208780651815921
+     },
+     {
+      "from": "0015040_8111CA220",
+      "to": "02591_800516840",
+      "time": "2022-09-09 19:02:00",
+      "amount": 6804.2,
+      "currency": "Euro",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.926803720971591
+     },
+     {
+      "from": "022758_802716DD0",
+      "to": "0010_80CCC1960",
+      "time": "2022-09-10 07:18:00",
+      "amount": 46443.8,
+      "currency": "Brazil Real",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9392937030720719
+     },
+     {
+      "from": "0038478_80EDE0B20",
+      "to": "0010_80CCC1960",
+      "time": "2022-09-10 12:28:00",
+      "amount": 8345.86,
+      "currency": "Brazil Real",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.7149827836466313
+     },
+     {
+      "from": "0210690_803F63CA0",
+      "to": "0010_80CCC1960",
+      "time": "2022-09-10 13:31:00",
+      "amount": 16422.61,
+      "currency": "Brazil Real",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9216106468675432
+     },
+     {
+      "from": "0111443_807A67850",
+      "to": "0010_80CCC1960",
+      "time": "2022-09-10 15:49:00",
+      "amount": 15060.01,
+      "currency": "Brazil Real",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9369911134699175
+     }
+    ]
+   },
+   {
+    "ring": 8,
+    "accounts": 8,
+    "transactions": 7,
+    "laundering": 7,
+    "purity": 1.0,
+    "labeled_as": [
+     "GATHER-SCATTER"
+    ],
+    "edges": [
+     {
+      "from": "0023289_808839F70",
+      "to": "0039678_80F177DB0",
+      "time": "2022-09-09 06:02:00",
+      "amount": 10075.67,
+      "currency": "Swiss Franc",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9798776469603371
+     },
+     {
+      "from": "0023289_808839F70",
+      "to": "023885_801948590",
+      "time": "2022-09-09 11:47:00",
+      "amount": 12632.45,
+      "currency": "US Dollar",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9851732197287595
+     },
+     {
+      "from": "0023289_808839F70",
+      "to": "024840_80A2A61B0",
+      "time": "2022-09-09 15:08:00",
+      "amount": 12320.7,
+      "currency": "Euro",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9868144584539924
+     },
+     {
+      "from": "0023289_808839F70",
+      "to": "0245064_8114B24A0",
+      "time": "2022-09-09 21:05:00",
+      "amount": 126367.69,
+      "currency": "Yuan",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9710843492657955
+     },
+     {
+      "from": "0023289_808839F70",
+      "to": "0111312_804580200",
+      "time": "2022-09-10 08:56:00",
+      "amount": 416016.51,
+      "currency": "Yen",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9662331683663015
+     },
+     {
+      "from": "0023289_808839F70",
+      "to": "020_80760C4D0",
+      "time": "2022-09-10 13:18:00",
+      "amount": 13234.52,
+      "currency": "Euro",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9911979448088787
+     },
+     {
+      "from": "0023289_808839F70",
+      "to": "008771_80D1AC960",
+      "time": "2022-09-10 16:50:00",
+      "amount": 18532.14,
+      "currency": "US Dollar",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9884682856287673
+     }
+    ]
+   },
+   {
+    "ring": 33,
+    "accounts": 4,
+    "transactions": 7,
+    "laundering": 7,
+    "purity": 1.0,
+    "labeled_as": [
+     "FAN-IN",
+     "FAN-OUT",
+     "GATHER-SCATTER"
+    ],
+    "edges": [
+     {
+      "from": "0222_811B83280",
+      "to": "0048309_811C599A0",
+      "time": "2022-09-09 04:55:00",
+      "amount": 70986.04,
+      "currency": "Saudi Riyal",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9527169530007957
+     },
+     {
+      "from": "0119_811C597B0",
+      "to": "0222_811B83280",
+      "time": "2022-09-09 11:46:00",
+      "amount": 52873.69,
+      "currency": "Saudi Riyal",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9709599090038389
+     },
+     {
+      "from": "0150240_812D22980",
+      "to": "0048309_811C599A0",
+      "time": "2022-09-09 15:59:00",
+      "amount": 74116.0,
+      "currency": "Saudi Riyal",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9606242592618107
+     },
+     {
+      "from": "0150240_812D22980",
+      "to": "0222_811B83280",
+      "time": "2022-09-10 00:18:00",
+      "amount": 6046.83,
+      "currency": "Saudi Riyal",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9532972222675818
+     },
+     {
+      "from": "0150240_812D22980",
+      "to": "0222_811B83280",
+      "time": "2022-09-10 07:41:00",
+      "amount": 28341.71,
+      "currency": "Saudi Riyal",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9709367345856178
+     },
+     {
+      "from": "0222_811B83280",
+      "to": "0048309_811C599A0",
+      "time": "2022-09-10 17:33:00",
+      "amount": 69912.59,
+      "currency": "Saudi Riyal",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9527046659643194
+     },
+     {
+      "from": "0222_811B83280",
+      "to": "0048309_811C599A0",
+      "time": "2022-09-10 18:55:00",
+      "amount": 9267.0,
+      "currency": "Saudi Riyal",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9369612243801921
+     }
+    ]
+   },
+   {
+    "ring": 9,
+    "accounts": 8,
+    "transactions": 9,
+    "laundering": 7,
+    "purity": 0.7777777777777778,
+    "labeled_as": [
+     "SCATTER-GATHER"
+    ],
+    "edges": [
+     {
+      "from": "019474_80DA6F420",
+      "to": "0210261_803B8BFC0",
+      "time": "2022-09-09 08:39:00",
+      "amount": 139682.6,
+      "currency": "Yen",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.8554105921765774
+     },
+     {
+      "from": "012797_80D955860",
+      "to": "0210261_803B8BFC0",
+      "time": "2022-09-09 13:08:00",
+      "amount": 1357453.18,
+      "currency": "Yen",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.6497822350764948
+     },
+     {
+      "from": "0214615_80D634110",
+      "to": "0210261_803B8BFC0",
+      "time": "2022-09-09 14:59:00",
+      "amount": 1118595.75,
+      "currency": "Yen",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.8660893976578597
+     },
+     {
+      "from": "001_800340470",
+      "to": "0210261_803B8BFC0",
+      "time": "2022-09-10 01:43:00",
+      "amount": 1671193.57,
+      "currency": "Yen",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9762876544151141
+     },
+     {
+      "from": "0013969_81223EDF0",
+      "to": "0210261_803B8BFC0",
+      "time": "2022-09-10 07:23:00",
+      "amount": 1552912.19,
+      "currency": "Yen",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9676163056079076
+     },
+     {
+      "from": "022164_80236ED50",
+      "to": "0210261_803B8BFC0",
+      "time": "2022-09-10 11:46:00",
+      "amount": 287826.54,
+      "currency": "Yen",
+      "format": "ACH",
+      "laundering": 0,
+      "score": 0.7963397316604164
+     },
+     {
+      "from": "022164_80236ED50",
+      "to": "0210261_803B8BFC0",
+      "time": "2022-09-10 11:46:00",
+      "amount": 1461046.77,
+      "currency": "Yen",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.870572652682271
+     },
+     {
+      "from": "0225215_8098DA930",
+      "to": "0210261_803B8BFC0",
+      "time": "2022-09-10 15:43:00",
+      "amount": 37108.72,
+      "currency": "Yen",
+      "format": "ACH",
+      "laundering": 0,
+      "score": 0.8017670212396305
+     },
+     {
+      "from": "0225215_8098DA930",
+      "to": "0210261_803B8BFC0",
+      "time": "2022-09-10 15:43:00",
+      "amount": 1781903.4,
+      "currency": "Yen",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.3850266808994599
+     }
+    ]
+   },
+   {
+    "ring": 10,
+    "accounts": 7,
+    "transactions": 6,
+    "laundering": 6,
+    "purity": 1.0,
+    "labeled_as": [
+     "FAN-OUT"
+    ],
+    "edges": [
+     {
+      "from": "0231212_80ED002D0",
+      "to": "0142950_8107D2090",
+      "time": "2022-09-09 18:31:00",
+      "amount": 36568.12,
+      "currency": "Shekel",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.8781810129303921
+     },
+     {
+      "from": "0231212_80ED002D0",
+      "to": "006_80AF9E380",
+      "time": "2022-09-10 07:23:00",
+      "amount": 954.28,
+      "currency": "Australian Dollar",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.5580068959160378
+     },
+     {
+      "from": "0231212_80ED002D0",
+      "to": "029715_80CB11750",
+      "time": "2022-09-10 12:32:00",
+      "amount": 44561.41,
+      "currency": "Yuan",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.744173597690828
+     },
+     {
+      "from": "0231212_80ED002D0",
+      "to": "001047_8006B5930",
+      "time": "2022-09-10 14:07:00",
+      "amount": 16974.64,
+      "currency": "US Dollar",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9220159044322375
+     },
+     {
+      "from": "0231212_80ED002D0",
+      "to": "001244_800A79350",
+      "time": "2022-09-10 15:52:00",
+      "amount": 3104.45,
+      "currency": "US Dollar",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.6788922887979567
+     },
+     {
+      "from": "0231212_80ED002D0",
+      "to": "01502_805EB9B90",
+      "time": "2022-09-10 16:16:00",
+      "amount": 9099.08,
+      "currency": "Euro",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.8689532731140135
+     }
+    ]
+   },
+   {
+    "ring": 11,
+    "accounts": 7,
+    "transactions": 6,
+    "laundering": 6,
+    "purity": 1.0,
+    "labeled_as": [
+     "FAN-OUT"
+    ],
+    "edges": [
+     {
+      "from": "0214749_805DB7F20",
+      "to": "0124368_80E427DE0",
+      "time": "2022-09-09 12:00:00",
+      "amount": 8834.78,
+      "currency": "Euro",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9282833136624522
+     },
+     {
+      "from": "0214749_805DB7F20",
+      "to": "013862_801F99F20",
+      "time": "2022-09-09 14:43:00",
+      "amount": 10064.89,
+      "currency": "Euro",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9458096051190961
+     },
+     {
+      "from": "0214749_805DB7F20",
+      "to": "003420_80AEBD9D0",
+      "time": "2022-09-09 17:48:00",
+      "amount": 9254.38,
+      "currency": "US Dollar",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9510189251213468
+     },
+     {
+      "from": "0214749_805DB7F20",
+      "to": "0043460_8107E4020",
+      "time": "2022-09-09 18:37:00",
+      "amount": 8516.15,
+      "currency": "Shekel",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.8206593229128725
+     },
+     {
+      "from": "0214749_805DB7F20",
+      "to": "0122352_81071EAA0",
+      "time": "2022-09-09 20:16:00",
+      "amount": 7578.7,
+      "currency": "Euro",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9788838868153361
+     },
+     {
+      "from": "0214749_805DB7F20",
+      "to": "014549_801D08580",
+      "time": "2022-09-10 09:47:00",
+      "amount": 12729.42,
+      "currency": "US Dollar",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.8444802854694257
+     }
+    ]
+   },
+   {
+    "ring": 12,
+    "accounts": 7,
+    "transactions": 6,
+    "laundering": 6,
+    "purity": 1.0,
+    "labeled_as": [
+     "FAN-IN"
+    ],
+    "edges": [
+     {
+      "from": "0134920_80CE3BE30",
+      "to": "0027755_80A2DF610",
+      "time": "2022-09-09 05:45:00",
+      "amount": 1113.02,
+      "currency": "Australian Dollar",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.8220171150718715
+     },
+     {
+      "from": "011974_803C66270",
+      "to": "0027755_80A2DF610",
+      "time": "2022-09-09 12:54:00",
+      "amount": 20517.02,
+      "currency": "Australian Dollar",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.8975596977250654
+     },
+     {
+      "from": "029279_80B8B18B0",
+      "to": "0027755_80A2DF610",
+      "time": "2022-09-09 13:37:00",
+      "amount": 17430.1,
+      "currency": "Australian Dollar",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.7563236340926448
+     },
+     {
+      "from": "019593_80EFACF30",
+      "to": "0027755_80A2DF610",
+      "time": "2022-09-09 19:14:00",
+      "amount": 7850.99,
+      "currency": "Australian Dollar",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.7148273732703773
+     },
+     {
+      "from": "012004_801059EF0",
+      "to": "0027755_80A2DF610",
+      "time": "2022-09-09 22:13:00",
+      "amount": 24118497.25,
+      "currency": "Australian Dollar",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.7152631366593569
+     },
+     {
+      "from": "001501_800AE9480",
+      "to": "0027755_80A2DF610",
+      "time": "2022-09-10 14:39:00",
+      "amount": 5680.78,
+      "currency": "Australian Dollar",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.6774635523419535
+     }
+    ]
+   },
+   {
+    "ring": 13,
+    "accounts": 6,
+    "transactions": 5,
+    "laundering": 5,
+    "purity": 1.0,
+    "labeled_as": [
+     "FAN-OUT"
+    ],
+    "edges": [
+     {
+      "from": "009679_80452D470",
+      "to": "011318_80155CC50",
+      "time": "2022-09-09 05:43:00",
+      "amount": 4284.5,
+      "currency": "US Dollar",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9897985372337342
+     },
+     {
+      "from": "009679_80452D470",
+      "to": "0013432_808207800",
+      "time": "2022-09-09 06:38:00",
+      "amount": 8386.88,
+      "currency": "US Dollar",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9906330820980992
+     },
+     {
+      "from": "009679_80452D470",
+      "to": "016847_8029D6E00",
+      "time": "2022-09-09 11:57:00",
+      "amount": 15777.54,
+      "currency": "Euro",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9910536431279908
+     },
+     {
+      "from": "009679_80452D470",
+      "to": "0024869_80C6B4620",
+      "time": "2022-09-09 13:40:00",
+      "amount": 11427.94,
+      "currency": "US Dollar",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9899172656792009
+     },
+     {
+      "from": "009679_80452D470",
+      "to": "009_806148630",
+      "time": "2022-09-09 18:33:00",
+      "amount": 823911.24,
+      "currency": "Ruble",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9907406961564147
+     }
+    ]
+   },
+   {
+    "ring": 14,
+    "accounts": 6,
+    "transactions": 5,
+    "laundering": 5,
+    "purity": 1.0,
+    "labeled_as": [
+     "GATHER-SCATTER"
+    ],
+    "edges": [
+     {
+      "from": "01688_800473C40",
+      "to": "028_8000B8AB0",
+      "time": "2022-09-09 08:19:00",
+      "amount": 299842.45,
+      "currency": "Mexican Peso",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.739627582147258
+     },
+     {
+      "from": "001024_8006BF850",
+      "to": "028_8000B8AB0",
+      "time": "2022-09-09 13:48:00",
+      "amount": 144542.15,
+      "currency": "Mexican Peso",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.5343338092395316
+     },
+     {
+      "from": "010_8002CB9E0",
+      "to": "028_8000B8AB0",
+      "time": "2022-09-09 16:42:00",
+      "amount": 364444.39,
+      "currency": "Mexican Peso",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9352902936211643
+     },
+     {
+      "from": "01601_80033AD80",
+      "to": "028_8000B8AB0",
+      "time": "2022-09-09 23:16:00",
+      "amount": 413732.16,
+      "currency": "Mexican Peso",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.6607640809588587
+     },
+     {
+      "from": "01547_800526550",
+      "to": "028_8000B8AB0",
+      "time": "2022-09-10 12:41:00",
+      "amount": 230001.33,
+      "currency": "Mexican Peso",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.8408039994529571
+     }
+    ]
+   },
+   {
+    "ring": 16,
+    "accounts": 6,
+    "transactions": 5,
+    "laundering": 5,
+    "purity": 1.0,
+    "labeled_as": [
+     "GATHER-SCATTER"
+    ],
+    "edges": [
+     {
+      "from": "0139342_80EB1E930",
+      "to": "0224555_8110882E0",
+      "time": "2022-09-09 05:18:00",
+      "amount": 14635.16,
+      "currency": "Euro",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9887082488951419
+     },
+     {
+      "from": "0139342_80EB1E930",
+      "to": "01547_800360060",
+      "time": "2022-09-09 06:01:00",
+      "amount": 6398.44,
+      "currency": "Euro",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.986875170781244
+     },
+     {
+      "from": "0139342_80EB1E930",
+      "to": "013083_80B91CD20",
+      "time": "2022-09-09 16:51:00",
+      "amount": 15757.84,
+      "currency": "Euro",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9883307284402616
+     },
+     {
+      "from": "0139342_80EB1E930",
+      "to": "0117299_811C16680",
+      "time": "2022-09-09 17:03:00",
+      "amount": 19845.21,
+      "currency": "US Dollar",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9153538985382988
+     },
+     {
+      "from": "0139342_80EB1E930",
+      "to": "0122332_808C1A610",
+      "time": "2022-09-10 02:09:00",
+      "amount": 7433.54,
+      "currency": "UK Pound",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9644510279208554
+     }
+    ]
+   },
+   {
+    "ring": 17,
+    "accounts": 6,
+    "transactions": 5,
+    "laundering": 5,
+    "purity": 1.0,
+    "labeled_as": [
+     "SCATTER-GATHER"
+    ],
+    "edges": [
+     {
+      "from": "023842_8019C0990",
+      "to": "0016678_806E5B990",
+      "time": "2022-09-09 02:17:00",
+      "amount": 115934.73,
+      "currency": "Ruble",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9780891207739723
+     },
+     {
+      "from": "023842_8019C0990",
+      "to": "0112931_8053BE3E0",
+      "time": "2022-09-09 04:38:00",
+      "amount": 118138.68,
+      "currency": "Rupee",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9720889375485471
+     },
+     {
+      "from": "023842_8019C0990",
+      "to": "019477_80381C7A0",
+      "time": "2022-09-09 09:31:00",
+      "amount": 41375.79,
+      "currency": "Yuan",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9604991608303154
+     },
+     {
+      "from": "023842_8019C0990",
+      "to": "01490_80779F730",
+      "time": "2022-09-09 11:49:00",
+      "amount": 16497.64,
+      "currency": "Euro",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9940656649531951
+     },
+     {
+      "from": "023842_8019C0990",
+      "to": "002454_8016EFD70",
+      "time": "2022-09-09 12:20:00",
+      "amount": 6593.51,
+      "currency": "US Dollar",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.989153129884599
+     }
+    ]
+   },
+   {
+    "ring": 18,
+    "accounts": 6,
+    "transactions": 5,
+    "laundering": 5,
+    "purity": 1.0,
+    "labeled_as": [
+     "FAN-OUT"
+    ],
+    "edges": [
+     {
+      "from": "025075_802873390",
+      "to": "0131167_8104787A0",
+      "time": "2022-09-09 18:12:00",
+      "amount": 16067.62,
+      "currency": "Euro",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9387841021661325
+     },
+     {
+      "from": "025075_802873390",
+      "to": "0214621_80C1460F0",
+      "time": "2022-09-10 01:13:00",
+      "amount": 15263.67,
+      "currency": "US Dollar",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.8532401759031328
+     },
+     {
+      "from": "025075_802873390",
+      "to": "017649_80EBECAD0",
+      "time": "2022-09-10 11:26:00",
+      "amount": 4091.59,
+      "currency": "Euro",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.5026507931599341
+     },
+     {
+      "from": "025075_802873390",
+      "to": "0214_80C4F7380",
+      "time": "2022-09-10 12:40:00",
+      "amount": 379567.57,
+      "currency": "Mexican Peso",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.5364590742688339
+     },
+     {
+      "from": "025075_802873390",
+      "to": "0115656_80D49F930",
+      "time": "2022-09-10 13:16:00",
+      "amount": 5700.42,
+      "currency": "Euro",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.8116363078912812
+     }
+    ]
+   },
+   {
+    "ring": 19,
+    "accounts": 6,
+    "transactions": 5,
+    "laundering": 5,
+    "purity": 1.0,
+    "labeled_as": [
+     "FAN-OUT"
+    ],
+    "edges": [
+     {
+      "from": "0011128_8045F4500",
+      "to": "018067_8038201A0",
+      "time": "2022-09-09 01:11:00",
+      "amount": 13713.96,
+      "currency": "Yuan",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9376322897414188
+     },
+     {
+      "from": "0011128_8045F4500",
+      "to": "0010709_80D4EE160",
+      "time": "2022-09-09 03:57:00",
+      "amount": 6985.26,
+      "currency": "Euro",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.960771280494642
+     },
+     {
+      "from": "0011128_8045F4500",
+      "to": "0213704_805BD1400",
+      "time": "2022-09-09 14:51:00",
+      "amount": 295519.18,
+      "currency": "US Dollar",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9165082031051747
+     },
+     {
+      "from": "0011128_8045F4500",
+      "to": "008_809D86610",
+      "time": "2022-09-10 07:11:00",
+      "amount": 22190.66,
+      "currency": "Canadian Dollar",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9461764955455985
+     },
+     {
+      "from": "0011128_8045F4500",
+      "to": "006625_80DE4F560",
+      "time": "2022-09-10 11:24:00",
+      "amount": 15470.19,
+      "currency": "Euro",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9833547834793185
+     }
+    ]
+   },
+   {
+    "ring": 20,
+    "accounts": 6,
+    "transactions": 5,
+    "laundering": 5,
+    "purity": 1.0,
+    "labeled_as": [
+     "GATHER-SCATTER"
+    ],
+    "edges": [
+     {
+      "from": "0011642_80E58F320",
+      "to": "029685_80F576BB0",
+      "time": "2022-09-09 00:47:00",
+      "amount": 7421.67,
+      "currency": "US Dollar",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.967317666050837
+     },
+     {
+      "from": "027241_806069F30",
+      "to": "029685_80F576BB0",
+      "time": "2022-09-09 08:30:00",
+      "amount": 11069.23,
+      "currency": "US Dollar",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9968379808288526
+     },
+     {
+      "from": "020_807982140",
+      "to": "029685_80F576BB0",
+      "time": "2022-09-09 15:52:00",
+      "amount": 4799.4,
+      "currency": "US Dollar",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.8783150873312812
+     },
+     {
+      "from": "013265_805EC2490",
+      "to": "029685_80F576BB0",
+      "time": "2022-09-09 16:14:00",
+      "amount": 18395.29,
+      "currency": "US Dollar",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9978548438653956
+     },
+     {
+      "from": "019_80911C350",
+      "to": "029685_80F576BB0",
+      "time": "2022-09-09 16:34:00",
+      "amount": 3632.19,
+      "currency": "US Dollar",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9842259266136281
+     }
+    ]
+   },
+   {
+    "ring": 21,
+    "accounts": 6,
+    "transactions": 5,
+    "laundering": 5,
+    "purity": 1.0,
+    "labeled_as": [
+     "SCATTER-GATHER"
+    ],
+    "edges": [
+     {
+      "from": "0239604_80E62A630",
+      "to": "01292_80AE68D00",
+      "time": "2022-09-09 01:37:00",
+      "amount": 10068.92,
+      "currency": "US Dollar",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.913322040441924
+     },
+     {
+      "from": "001411_802371D80",
+      "to": "01292_80AE68D00",
+      "time": "2022-09-09 08:51:00",
+      "amount": 11699.21,
+      "currency": "US Dollar",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.4008205737451577
+     },
+     {
+      "from": "006276_80D551FF0",
+      "to": "01292_80AE68D00",
+      "time": "2022-09-09 17:32:00",
+      "amount": 15492.23,
+      "currency": "US Dollar",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.40086903998211976
+     },
+     {
+      "from": "0013184_805C26F90",
+      "to": "01292_80AE68D00",
+      "time": "2022-09-09 19:27:00",
+      "amount": 21254.73,
+      "currency": "US Dollar",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.5757904929942872
+     },
+     {
+      "from": "006_80A1FB9F0",
+      "to": "01292_80AE68D00",
+      "time": "2022-09-10 04:14:00",
+      "amount": 6616.04,
+      "currency": "US Dollar",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.4085396207097787
+     }
+    ]
+   },
+   {
+    "ring": 15,
+    "accounts": 6,
+    "transactions": 6,
+    "laundering": 5,
+    "purity": 0.8333333333333334,
+    "labeled_as": [
+     "SCATTER-GATHER"
+    ],
+    "edges": [
+     {
+      "from": "003149_80145D1D0",
+      "to": "021258_8028E8460",
+      "time": "2022-09-09 18:10:00",
+      "amount": 20898.98,
+      "currency": "US Dollar",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.5094323700577034
+     },
+     {
+      "from": "00701_80514DE20",
+      "to": "021258_8028E8460",
+      "time": "2022-09-10 02:16:00",
+      "amount": 15254.39,
+      "currency": "US Dollar",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.7400686045467392
+     },
+     {
+      "from": "001_800459750",
+      "to": "021258_8028E8460",
+      "time": "2022-09-10 17:06:00",
+      "amount": 13313.45,
+      "currency": "US Dollar",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.3500658802485888
+     },
+     {
+      "from": "001267_802FBEBC0",
+      "to": "021258_8028E8460",
+      "time": "2022-09-10 20:38:00",
+      "amount": 13811.55,
+      "currency": "US Dollar",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9748291202173099
+     },
+     {
+      "from": "001665_800F24BE0",
+      "to": "021258_8028E8460",
+      "time": "2022-09-10 21:37:00",
+      "amount": 3547.98,
+      "currency": "US Dollar",
+      "format": "ACH",
+      "laundering": 0,
+      "score": 0.398467585162033
+     },
+     {
+      "from": "001665_800F24BE0",
+      "to": "021258_8028E8460",
+      "time": "2022-09-10 21:37:00",
+      "amount": 16389.14,
+      "currency": "US Dollar",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.7062421052350863
+     }
+    ]
+   },
+   {
+    "ring": 69,
+    "accounts": 3,
+    "transactions": 6,
+    "laundering": 5,
+    "purity": 0.8333333333333334,
+    "labeled_as": [
+     "BIPARTITE",
+     "RANDOM",
+     "SCATTER-GATHER"
+    ],
+    "edges": [
+     {
+      "from": "0148350_811FFF630",
+      "to": "0148350_812D0C3C0",
+      "time": "2022-09-09 02:01:00",
+      "amount": 19776.22,
+      "currency": "Saudi Riyal",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9339822235431267
+     },
+     {
+      "from": "0148350_811FFF630",
+      "to": "0050528_812D0C600",
+      "time": "2022-09-09 13:03:00",
+      "amount": 63212.42,
+      "currency": "Saudi Riyal",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.6621532140983372
+     },
+     {
+      "from": "0148350_811FFF630",
+      "to": "0050528_812D0C600",
+      "time": "2022-09-09 13:57:00",
+      "amount": 31405.92,
+      "currency": "Saudi Riyal",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.7721781469268852
+     },
+     {
+      "from": "0050528_812D0C600",
+      "to": "0148350_812D0C3C0",
+      "time": "2022-09-09 17:07:00",
+      "amount": 14744.79,
+      "currency": "Saudi Riyal",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9055069150578465
+     },
+     {
+      "from": "0148350_812D0C3C0",
+      "to": "0050528_812D0C600",
+      "time": "2022-09-10 18:49:00",
+      "amount": 18707.15,
+      "currency": "Saudi Riyal",
+      "format": "ACH",
+      "laundering": 0,
+      "score": 0.6022230892024794
+     },
+     {
+      "from": "0148350_812D0C3C0",
+      "to": "0050528_812D0C600",
+      "time": "2022-09-10 18:49:00",
+      "amount": 17973.58,
+      "currency": "Saudi Riyal",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.5941812788765934
+     }
+    ]
+   },
+   {
+    "ring": 23,
+    "accounts": 5,
+    "transactions": 4,
+    "laundering": 4,
+    "purity": 1.0,
+    "labeled_as": [
+     "SCATTER-GATHER"
+    ],
+    "edges": [
+     {
+      "from": "02591_800AEAC00",
+      "to": "00410_8003AA6D0",
+      "time": "2022-09-09 12:39:00",
+      "amount": 306.49,
+      "currency": "Euro",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9754604799905551
+     },
+     {
+      "from": "02591_800AEAC00",
+      "to": "011_8007F79F0",
+      "time": "2022-09-09 22:47:00",
+      "amount": 15362.82,
+      "currency": "Euro",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9888752709962344
+     },
+     {
+      "from": "02591_800AEAC00",
+      "to": "00795_8005A64B0",
+      "time": "2022-09-10 10:50:00",
+      "amount": 6792.95,
+      "currency": "US Dollar",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9892902181088108
+     },
+     {
+      "from": "02591_800AEAC00",
+      "to": "00908_8005C1970",
+      "time": "2022-09-10 13:46:00",
+      "amount": 2382.0,
+      "currency": "US Dollar",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9563544299620448
+     }
+    ]
+   },
+   {
+    "ring": 24,
+    "accounts": 5,
+    "transactions": 4,
+    "laundering": 4,
+    "purity": 1.0,
+    "labeled_as": [
+     "GATHER-SCATTER"
+    ],
+    "edges": [
+     {
+      "from": "01490_80056CE80",
+      "to": "0213952_80794B6F0",
+      "time": "2022-09-09 11:43:00",
+      "amount": 16399.75,
+      "currency": "US Dollar",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.8789195187294178
+     },
+     {
+      "from": "018067_803707DC0",
+      "to": "0213952_80794B6F0",
+      "time": "2022-09-09 13:47:00",
+      "amount": 12898.83,
+      "currency": "US Dollar",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.5069075832153976
+     },
+     {
+      "from": "010_80015D1B0",
+      "to": "0213952_80794B6F0",
+      "time": "2022-09-09 17:13:00",
+      "amount": 7763.47,
+      "currency": "US Dollar",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.860650644763974
+     },
+     {
+      "from": "028711_80763C2E0",
+      "to": "0213952_80794B6F0",
+      "time": "2022-09-10 23:52:00",
+      "amount": 16799.65,
+      "currency": "US Dollar",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.6352781234700795
+     }
+    ]
+   },
+   {
+    "ring": 25,
+    "accounts": 5,
+    "transactions": 4,
+    "laundering": 4,
+    "purity": 1.0,
+    "labeled_as": [
+     "FAN-OUT"
+    ],
+    "edges": [
+     {
+      "from": "0210431_809BFD6B0",
+      "to": "001412_800DE5840",
+      "time": "2022-09-09 09:02:00",
+      "amount": 15784.68,
+      "currency": "US Dollar",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9920631550504659
+     },
+     {
+      "from": "0210431_809BFD6B0",
+      "to": "0110057_80C3C2A60",
+      "time": "2022-09-09 13:58:00",
+      "amount": 902122.34,
+      "currency": "Yen",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9886079871966895
+     },
+     {
+      "from": "0210431_809BFD6B0",
+      "to": "0017907_80BE64830",
+      "time": "2022-09-09 14:35:00",
+      "amount": 2541.53,
+      "currency": "US Dollar",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9877857359915342
+     },
+     {
+      "from": "0210431_809BFD6B0",
+      "to": "0116843_8065B6980",
+      "time": "2022-09-10 11:51:00",
+      "amount": 111693.41,
+      "currency": "Ruble",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9937021559060789
+     }
+    ]
+   },
+   {
+    "ring": 27,
+    "accounts": 5,
+    "transactions": 4,
+    "laundering": 4,
+    "purity": 1.0,
+    "labeled_as": [
+     "GATHER-SCATTER"
+    ],
+    "edges": [
+     {
+      "from": "003051_804282480",
+      "to": "027217_806453860",
+      "time": "2022-09-09 12:07:00",
+      "amount": 5500.84,
+      "currency": "Euro",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9898572106557367
+     },
+     {
+      "from": "003051_804282480",
+      "to": "0029317_80D3A4530",
+      "time": "2022-09-09 12:55:00",
+      "amount": 6645.85,
+      "currency": "US Dollar",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9701259215537638
+     },
+     {
+      "from": "003051_804282480",
+      "to": "0018049_80E4DA910",
+      "time": "2022-09-10 01:23:00",
+      "amount": 9558.55,
+      "currency": "Euro",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9766851388065101
+     },
+     {
+      "from": "003051_804282480",
+      "to": "0139342_80EECA810",
+      "time": "2022-09-10 19:59:00",
+      "amount": 16926.06,
+      "currency": "Swiss Franc",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9865759793044822
+     }
+    ]
+   },
+   {
+    "ring": 28,
+    "accounts": 5,
+    "transactions": 4,
+    "laundering": 4,
+    "purity": 1.0,
+    "labeled_as": [
+     "FAN-IN"
+    ],
+    "edges": [
+     {
+      "from": "024482_801FD9E70",
+      "to": "0019888_8079DDC30",
+      "time": "2022-09-09 10:49:00",
+      "amount": 14539.47,
+      "currency": "US Dollar",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.8565372832561592
+     },
+     {
+      "from": "019925_803B70100",
+      "to": "0019888_8079DDC30",
+      "time": "2022-09-10 07:32:00",
+      "amount": 7287.29,
+      "currency": "US Dollar",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.780147511366849
+     },
+     {
+      "from": "0118_811BCF2E0",
+      "to": "0019888_8079DDC30",
+      "time": "2022-09-10 12:21:00",
+      "amount": 6889.99,
+      "currency": "US Dollar",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.731042382039293
+     },
+     {
+      "from": "0116_80E446440",
+      "to": "0019888_8079DDC30",
+      "time": "2022-09-10 16:15:00",
+      "amount": 2093.55,
+      "currency": "US Dollar",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.34285627672314
+     }
+    ]
+   },
+   {
+    "ring": 29,
+    "accounts": 5,
+    "transactions": 4,
+    "laundering": 4,
+    "purity": 1.0,
+    "labeled_as": [
+     "FAN-IN"
+    ],
+    "edges": [
+     {
+      "from": "015980_8080DB4C0",
+      "to": "011056_800E3D880",
+      "time": "2022-09-09 16:46:00",
+      "amount": 12967.68,
+      "currency": "Euro",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9987719020782069
+     },
+     {
+      "from": "021611_80B89ED40",
+      "to": "011056_800E3D880",
+      "time": "2022-09-09 18:14:00",
+      "amount": 5232.46,
+      "currency": "Euro",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9984719226314517
+     },
+     {
+      "from": "019318_803803990",
+      "to": "011056_800E3D880",
+      "time": "2022-09-10 00:37:00",
+      "amount": 12927.3,
+      "currency": "Euro",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.8560473315288776
+     },
+     {
+      "from": "022164_8014621B0",
+      "to": "011056_800E3D880",
+      "time": "2022-09-10 07:47:00",
+      "amount": 13916.8,
+      "currency": "Euro",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9988247786967344
+     }
+    ]
+   },
+   {
+    "ring": 30,
+    "accounts": 5,
+    "transactions": 4,
+    "laundering": 4,
+    "purity": 1.0,
+    "labeled_as": [
+     "FAN-IN"
+    ],
+    "edges": [
+     {
+      "from": "0241121_80F01B390",
+      "to": "0017863_810C289B0",
+      "time": "2022-09-10 11:38:00",
+      "amount": 10627.58,
+      "currency": "Euro",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9209802905391586
+     },
+     {
+      "from": "014549_804E76DF0",
+      "to": "0017863_810C289B0",
+      "time": "2022-09-10 12:39:00",
+      "amount": 6609.33,
+      "currency": "Euro",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9027262338067469
+     },
+     {
+      "from": "0117143_8064AAA20",
+      "to": "0017863_810C289B0",
+      "time": "2022-09-10 16:16:00",
+      "amount": 6281.83,
+      "currency": "Euro",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9406921455239513
+     },
+     {
+      "from": "018067_8038A96B0",
+      "to": "0017863_810C289B0",
+      "time": "2022-09-10 18:52:00",
+      "amount": 14968.7,
+      "currency": "Euro",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9563552868229913
+     }
+    ]
+   },
+   {
+    "ring": 26,
+    "accounts": 5,
+    "transactions": 6,
+    "laundering": 4,
+    "purity": 0.6666666666666666,
+    "labeled_as": [
+     "RANDOM"
+    ],
+    "edges": [
+     {
+      "from": "0134939_80CE705C0",
+      "to": "00908_80419CF40",
+      "time": "2022-09-09 00:26:00",
+      "amount": 15362.86,
+      "currency": "US Dollar",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.7491758603589649
+     },
+     {
+      "from": "00908_80419CF40",
+      "to": "018067_80467E970",
+      "time": "2022-09-09 16:53:00",
+      "amount": 11229.46,
+      "currency": "Yuan",
+      "format": "ACH",
+      "laundering": 0,
+      "score": 0.6103411061797349
+     },
+     {
+      "from": "00908_80419CF40",
+      "to": "018067_80467E970",
+      "time": "2022-09-09 16:53:00",
+      "amount": 102894.28,
+      "currency": "Yuan",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.6129992845485743
+     },
+     {
+      "from": "018067_80467E970",
+      "to": "0238845_80E8666D0",
+      "time": "2022-09-09 17:39:00",
+      "amount": 14986.81,
+      "currency": "Swiss Franc",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.5866728338822951
+     },
+     {
+      "from": "0238845_80E8666D0",
+      "to": "0231706_80DD5E610",
+      "time": "2022-09-10 11:12:00",
+      "amount": 1771.85,
+      "currency": "US Dollar",
+      "format": "ACH",
+      "laundering": 0,
+      "score": 0.34747390995356575
+     },
+     {
+      "from": "0238845_80E8666D0",
+      "to": "0231706_80DD5E610",
+      "time": "2022-09-10 11:12:00",
+      "amount": 16379.03,
+      "currency": "US Dollar",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.8571178958718827
+     }
+    ]
+   },
+   {
+    "ring": 31,
+    "accounts": 4,
+    "transactions": 3,
+    "laundering": 3,
+    "purity": 1.0,
+    "labeled_as": [
+     "SCATTER-GATHER"
+    ],
+    "edges": [
+     {
+      "from": "013554_8018BB080",
+      "to": "020_8001B7DB0",
+      "time": "2022-09-09 14:17:00",
+      "amount": 3959.45,
+      "currency": "Euro",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9499311635577932
+     },
+     {
+      "from": "013554_8018BB080",
+      "to": "00701_800A8E530",
+      "time": "2022-09-09 16:01:00",
+      "amount": 18888.26,
+      "currency": "US Dollar",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9657423463429072
+     },
+     {
+      "from": "013554_8018BB080",
+      "to": "00220_800118660",
+      "time": "2022-09-10 23:31:00",
+      "amount": 17840.31,
+      "currency": "US Dollar",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9859056054016614
+     }
+    ]
+   },
+   {
+    "ring": 32,
+    "accounts": 4,
+    "transactions": 3,
+    "laundering": 3,
+    "purity": 1.0,
+    "labeled_as": [
+     "FAN-IN"
+    ],
+    "edges": [
+     {
+      "from": "01522_8010F4680",
+      "to": "014325_801A21E40",
+      "time": "2022-09-09 07:08:00",
+      "amount": 14246.13,
+      "currency": "US Dollar",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9926572924505596
+     },
+     {
+      "from": "013858_801820540",
+      "to": "014325_801A21E40",
+      "time": "2022-09-09 17:25:00",
+      "amount": 9511.58,
+      "currency": "US Dollar",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9932734831881302
+     },
+     {
+      "from": "001267_803146110",
+      "to": "014325_801A21E40",
+      "time": "2022-09-10 18:48:00",
+      "amount": 6620.88,
+      "currency": "US Dollar",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.983571239314677
+     }
+    ]
+   },
+   {
+    "ring": 34,
+    "accounts": 4,
+    "transactions": 3,
+    "laundering": 3,
+    "purity": 1.0,
+    "labeled_as": [
+     "CYCLE"
+    ],
+    "edges": [
+     {
+      "from": "0015747_80F95BC50",
+      "to": "0223_811B86440",
+      "time": "2022-09-09 07:46:00",
+      "amount": 26554.3,
+      "currency": "Saudi Riyal",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9828713949808245
+     },
+     {
+      "from": "0223_811B86440",
+      "to": "016109_803E47E50",
+      "time": "2022-09-10 17:48:00",
+      "amount": 7079.07,
+      "currency": "US Dollar",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.8167766890404411
+     },
+     {
+      "from": "016109_803E47E50",
+      "to": "01601_808FE2E00",
+      "time": "2022-09-10 18:52:00",
+      "amount": 7104.28,
+      "currency": "US Dollar",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.6190182590950242
+     }
+    ]
+   },
+   {
+    "ring": 35,
+    "accounts": 4,
+    "transactions": 3,
+    "laundering": 3,
+    "purity": 1.0,
+    "labeled_as": [
+     "FAN-IN"
+    ],
+    "edges": [
+     {
+      "from": "023_800124BD0",
+      "to": "011_8001D5B50",
+      "time": "2022-09-09 11:24:00",
+      "amount": 13714.11,
+      "currency": "Euro",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9935418402249083
+     },
+     {
+      "from": "012_800528290",
+      "to": "011_8001D5B50",
+      "time": "2022-09-10 11:07:00",
+      "amount": 10655.79,
+      "currency": "Euro",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.8105550324245058
+     },
+     {
+      "from": "022_8001AE930",
+      "to": "011_8001D5B50",
+      "time": "2022-09-10 17:36:00",
+      "amount": 3837.07,
+      "currency": "Euro",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.8103207971549558
+     }
+    ]
+   },
+   {
+    "ring": 36,
+    "accounts": 4,
+    "transactions": 3,
+    "laundering": 3,
+    "purity": 1.0,
+    "labeled_as": [
+     "GATHER-SCATTER"
+    ],
+    "edges": [
+     {
+      "from": "0010232_805164ED0",
+      "to": "012963_8016C37F0",
+      "time": "2022-09-09 12:07:00",
+      "amount": 4571.37,
+      "currency": "Euro",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.7109268017028862
+     },
+     {
+      "from": "011813_800D7BEF0",
+      "to": "012963_8016C37F0",
+      "time": "2022-09-09 17:55:00",
+      "amount": 13368.0,
+      "currency": "Euro",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9258895937319739
+     },
+     {
+      "from": "0223635_80B020260",
+      "to": "012963_8016C37F0",
+      "time": "2022-09-10 18:18:00",
+      "amount": 2769.2,
+      "currency": "Euro",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.35449023075129044
+     }
+    ]
+   },
+   {
+    "ring": 37,
+    "accounts": 4,
+    "transactions": 3,
+    "laundering": 3,
+    "purity": 1.0,
+    "labeled_as": [
+     "GATHER-SCATTER"
+    ],
+    "edges": [
+     {
+      "from": "002385_801DB71F0",
+      "to": "021749_801F05EF0",
+      "time": "2022-09-09 02:04:00",
+      "amount": 15146.2,
+      "currency": "Euro",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9834070192532965
+     },
+     {
+      "from": "021749_801F05EF0",
+      "to": "022806_801CD4740",
+      "time": "2022-09-09 13:25:00",
+      "amount": 5134.86,
+      "currency": "Euro",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.8213807000404267
+     },
+     {
+      "from": "021749_801F05EF0",
+      "to": "010_80016D280",
+      "time": "2022-09-10 11:57:00",
+      "amount": 12104.04,
+      "currency": "US Dollar",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9983017773886561
+     }
+    ]
+   },
+   {
+    "ring": 38,
+    "accounts": 4,
+    "transactions": 3,
+    "laundering": 3,
+    "purity": 1.0,
+    "labeled_as": [
+     "GATHER-SCATTER"
+    ],
+    "edges": [
+     {
+      "from": "0026302_809DACA80",
+      "to": "0017748_807280360",
+      "time": "2022-09-09 07:14:00",
+      "amount": 145.68,
+      "currency": "US Dollar",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9476719940853695
+     },
+     {
+      "from": "0026302_809DACA80",
+      "to": "0033355_80DD29680",
+      "time": "2022-09-09 15:23:00",
+      "amount": 1049.78,
+      "currency": "US Dollar",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9535036182776816
+     },
+     {
+      "from": "0026302_809DACA80",
+      "to": "009665_804232A80",
+      "time": "2022-09-10 13:24:00",
+      "amount": 553615.35,
+      "currency": "Yen",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9769599616227885
+     }
+    ]
+   },
+   {
+    "ring": 39,
+    "accounts": 4,
+    "transactions": 3,
+    "laundering": 3,
+    "purity": 1.0,
+    "labeled_as": [
+     "GATHER-SCATTER"
+    ],
+    "edges": [
+     {
+      "from": "012004_801C152A0",
+      "to": "019329_808B1C350",
+      "time": "2022-09-09 16:38:00",
+      "amount": 18336.63,
+      "currency": "US Dollar",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9975444341699058
+     },
+     {
+      "from": "008539_80832DDB0",
+      "to": "019329_808B1C350",
+      "time": "2022-09-10 01:32:00",
+      "amount": 3483.11,
+      "currency": "US Dollar",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.9770086913444879
+     },
+     {
+      "from": "029715_80391BE70",
+      "to": "019329_808B1C350",
+      "time": "2022-09-10 05:55:00",
+      "amount": 5462.9,
+      "currency": "US Dollar",
+      "format": "ACH",
+      "laundering": 1,
+      "score": 0.6904537069106434
+     }
+    ]
+   }
+  ]
+ },
+ "seconds": 254
+}
