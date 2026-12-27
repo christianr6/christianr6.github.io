@@ -11,7 +11,7 @@ from pydantic import BaseModel
 from . import debate
 from .edgar import Edgar, EdgarError, Filing
 from .facts import financials_section
-from .sections import Section, filing_sections
+from .sections import Section
 
 SAVE_DIR = Path("data") / "debates"
 CHARS_PER_TOKEN = 4          # rough rule of thumb, for the size estimate only
@@ -52,16 +52,12 @@ def gather(ticker: str, edgar: Edgar | None = None) -> Sources:
     """Download (or read from cache) everything the debaters may quote."""
     edgar = edgar or Edgar()
     filing: Filing = edgar.latest_annual_report(ticker)
-    sections, notes = filing_sections(edgar.document(filing))
+    sections, notes = edgar.annual_report_sections(filing)
     financials = financials_section(edgar.company_facts(filing))
     if financials:
         sections.append(financials)
     else:
         notes.append("No reported financials were found in the company's XBRL data.")
-    if not any(section.key in ("risk_factors", "mdna") for section in sections):
-        raise EdgarError(
-            f"Could not find Risk Factors or MD&A in {filing.company}'s 10-K, so there is nothing to argue from."
-        )
     sources = Sources(
         company=filing.company, ticker=filing.ticker, accession=filing.accession, filed=filing.filed,
         period=filing.period, url=filing.url, notes=notes,

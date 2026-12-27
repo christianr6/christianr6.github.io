@@ -12,14 +12,19 @@ import os
 import time
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Callable, TypeVar
 
 import requests
+
+from .sections import Section, filing_sections
 
 TICKERS_URL = "https://www.sec.gov/files/company_tickers.json"
 SUBMISSIONS_URL = "https://data.sec.gov/submissions/CIK{cik:010d}.json"
 FACTS_URL = "https://data.sec.gov/api/xbrl/companyfacts/CIK{cik:010d}.json"
 DOCUMENT_URL = "https://www.sec.gov/Archives/edgar/data/{cik}/{accession}/{document}"
 PAUSE_SECONDS = 0.25
+
+T = TypeVar("T")
 
 
 class EdgarError(RuntimeError):
@@ -48,6 +53,48 @@ def user_agent() -> str:
     return value
 
 
+# Readers turn a reply into what the program needs, or raise ValueError. A reply
+# is saved only after its reader accepts it.
+
+def _read_json(raw: bytes) -> dict:
+    try:
+        return json.loads(raw)
+    except ValueError as problem:
+        raise ValueError("the reply was not JSON; try again in a few minutes") from problem
+
+
+def _read_tickers(raw: bytes) -> list[tuple[str, int, str]]:
+    """(ticker, CIK, company name) for every registrant."""
+    try:
+        rows = [(row["ticker"].upper(), int(row["cik_str"]), row["title"]) for row in _read_json(raw).values()]
+    except (AttributeError, KeyError, TypeError) as problem:
+        raise ValueError("the reply was not a list of tickers") from problem
+    if not rows:
+        raise ValueError("the list of tickers was empty")
+    return rows
+
+
+def _read_recent_filings(raw: bytes) -> dict:
+    try:
+        return _read_json(raw)["filings"]["recent"]
+    except (KeyError, TypeError) as problem:
+        raise ValueError("the reply was not a list of filings") from problem
+
+
+def _read_facts(raw: bytes) -> dict:
+    facts = _read_json(raw)
+    if not isinstance(facts, dict) or not isinstance(facts.get("facts"), dict):
+        raise ValueError("the reply was not a set of company facts")
+    return facts
+
+
+def _read_annual_report(raw: bytes) -> tuple[list[Section], list[str]]:
+    sections, notes = filing_sections(raw.decode("utf-8", errors="replace"))
+    if not sections:
+        raise ValueError("could not find Risk Factors or MD&A in the 10-K, so there is nothing to argue from")
+    return sections, notes
+
+
 class Edgar:
     """Small EDGAR client with an on-disk cache, so reruns cost no requests."""
 
@@ -73,28 +120,37 @@ class Edgar:
             raise EdgarError(f"Could not reach EDGAR, try again in a few minutes: {problem}") from problem
         return response.content
 
-    def _cached(self, name: str, url: str, fresh: bool = False) -> bytes:
-        path = self.cache_dir / name
-        if path.exists() and not fresh:
-            return path.read_bytes()
+    def _download(self, url: str, read: Callable[[bytes], T]) -> tuple[bytes, T]:
         content = self._get(url)
+        try:
+            return content, read(content)
+        except ValueError as problem:
+            raise EdgarError(f"Could not use what EDGAR sent for {url}: {problem}.") from problem
+
+    def _cached(self, name: str, url: str, read: Callable[[bytes], T]) -> T:
+        path = self.cache_dir / name
+        if path.exists():
+            try:
+                return read(path.read_bytes())
+            except ValueError:
+                pass    # a bad copy: download it again and replace it
+        content, value = self._download(url, read)
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(content)
-        return content
+        return value
 
     def lookup(self, ticker: str) -> tuple[int, str]:
         """Ticker -> (CIK, company name)."""
         wanted = ticker.strip().upper().replace(".", "-")
-        table = json.loads(self._cached("company_tickers.json", TICKERS_URL))
-        for row in table.values():
-            if row["ticker"].upper() == wanted:
-                return int(row["cik_str"]), row["title"]
+        for symbol, cik, company in self._cached("company_tickers.json", TICKERS_URL, _read_tickers):
+            if symbol == wanted:
+                return cik, company
         raise EdgarError(f"No SEC registrant found for ticker {ticker!r}.")
 
     def latest_annual_report(self, ticker: str) -> Filing:
         """The most recent original 10-K (amendments are skipped)."""
         cik, company = self.lookup(ticker)
-        recent = json.loads(self._get(SUBMISSIONS_URL.format(cik=cik)))["filings"]["recent"]
+        _, recent = self._download(SUBMISSIONS_URL.format(cik=cik), _read_recent_filings)
         for index, form in enumerate(recent["form"]):
             if form == "10-K":
                 accession = recent["accessionNumber"][index]
@@ -113,11 +169,12 @@ class Edgar:
             f"{company} has no recent 10-K on EDGAR. Foreign companies file a 20-F instead, which is not supported."
         )
 
-    def document(self, filing: Filing) -> str:
-        raw = self._cached(f"{filing.cik}/{filing.accession}.htm", filing.url)
-        return raw.decode("utf-8", errors="replace")
+    def annual_report_sections(self, filing: Filing) -> tuple[list[Section], list[str]]:
+        """Risk factors and MD&A, plus notes about anything missing."""
+        return self._cached(f"{filing.cik}/{filing.accession}.htm", filing.url, _read_annual_report)
 
     def company_facts(self, filing: Filing) -> dict:
         # Keyed by accession so a new 10-K pulls fresh numbers.
-        raw = self._cached(f"{filing.cik}/{filing.accession}.facts.json", FACTS_URL.format(cik=filing.cik))
-        return json.loads(raw)
+        return self._cached(
+            f"{filing.cik}/{filing.accession}.facts.json", FACTS_URL.format(cik=filing.cik), _read_facts
+        )
