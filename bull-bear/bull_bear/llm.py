@@ -32,6 +32,18 @@ class Usage(BaseModel):
     output_tokens: int = 0
 
 
+def _client() -> anthropic.Anthropic:
+    client = anthropic.Anthropic()
+    # The library accepts having no credentials here and only raises a TypeError on the first request.
+    signed = {name.lower() for name in client.default_headers} & {"x-api-key", "authorization"}
+    if not signed and client.credentials is None:
+        raise LlmError(
+            "No Claude API key is set. Get one from console.anthropic.com, "
+            'run export ANTHROPIC_API_KEY="your-key", then start this again.'
+        )
+    return client
+
+
 class ClaudeLlm:
     def __init__(
         self,
@@ -42,7 +54,7 @@ class ClaudeLlm:
     ):
         self.model = model or os.environ.get("BULL_BEAR_MODEL", DEFAULT_MODEL)
         self.effort = effort or os.environ.get("BULL_BEAR_EFFORT", "high")
-        self.client = client or anthropic.Anthropic()
+        self.client = client or _client()
         self.usage = Usage()
         # Identical for every call, so the cache breakpoint after the filing is reused.
         self.system = [
