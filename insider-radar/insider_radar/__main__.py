@@ -17,7 +17,7 @@ import pandas as pd
 from . import backtest as bt
 from . import clusters as cl
 from . import db, ingest, sec
-from .prices import PriceCache, YahooChart
+from .prices import PriceCache, PriceError, YahooChart
 
 
 def _params(args) -> cl.ClusterParams:
@@ -68,7 +68,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "download":
         try:
             sec.download(sec.quarters_between(args.first, args.last), args.dest)
-        except sec.MissingUserAgent as problem:
+        except sec.SecError as problem:
             print(problem, file=sys.stderr)
             return 2
         return 0
@@ -105,7 +105,11 @@ def main(argv: list[str] | None = None) -> int:
             if done % 25 == 0 or done == total:
                 print(f"  prices {done}/{total}", file=sys.stderr)
 
-        events = bt.event_returns(clusters, cache, benchmark=args.benchmark, progress=progress)
+        try:
+            events = bt.event_returns(clusters, cache, benchmark=args.benchmark, progress=progress)
+        except PriceError as problem:
+            print(problem, file=sys.stderr)
+            return 1
         print(events["status"].value_counts().rename("clusters").to_string())
         summary = bt.summarize(events)
         with pd.option_context("display.float_format", "{:.4f}".format):

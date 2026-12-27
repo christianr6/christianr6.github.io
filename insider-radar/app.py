@@ -13,7 +13,7 @@ import streamlit as st
 from insider_radar import backtest as bt
 from insider_radar import clusters as cl
 from insider_radar import db
-from insider_radar.prices import PriceCache, YahooChart
+from insider_radar.prices import PriceCache, PriceError, YahooChart
 
 DB_PATH = Path(os.environ.get("INSIDER_RADAR_DB", db.DEFAULT_DB))
 HORIZON_NAMES = {21: "1 month", 63: "3 months", 126: "6 months"}
@@ -247,9 +247,12 @@ with backtest_tab:
         if st.button(f"Run backtest on {len(clusters):,} clusters", type="primary"):
             bar = st.progress(0.0, text=f"Loading prices for {tickers:,} tickers (cached after the first run)…")
             cache = price_cache()
-            events = bt.event_returns(clusters, cache, progress=lambda done, total: bar.progress(done / total))
+            try:
+                events = bt.event_returns(clusters, cache, progress=lambda done, total: bar.progress(done / total))
+                st.session_state[key] = (events, bt.average_path(events, cache))
+            except PriceError as problem:
+                st.error(str(problem))
             bar.empty()
-            st.session_state[key] = (events, bt.average_path(events, cache))
 
         if key in st.session_state:
             events, path = st.session_state[key]

@@ -63,11 +63,14 @@ class Edgar:
         wait = PAUSE_SECONDS - (time.monotonic() - self._last_request)
         if wait > 0:
             time.sleep(wait)
-        response = self.http.get(url, timeout=120)
-        self._last_request = time.monotonic()
-        if response.status_code == 404:
-            raise EdgarError(f"Not found on EDGAR: {url}")
-        response.raise_for_status()
+        try:
+            response = self.http.get(url, timeout=120)
+            self._last_request = time.monotonic()
+            if response.status_code == 404:
+                raise EdgarError(f"Not found on EDGAR: {url}")
+            response.raise_for_status()
+        except requests.RequestException as problem:
+            raise EdgarError(f"Could not reach EDGAR, try again in a few minutes: {problem}") from problem
         return response.content
 
     def _cached(self, name: str, url: str, fresh: bool = False) -> bytes:

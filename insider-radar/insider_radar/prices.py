@@ -17,6 +17,10 @@ import pandas as pd
 import requests
 
 
+class PriceError(RuntimeError):
+    pass
+
+
 class PriceSource(Protocol):
     def history(self, ticker: str, start: date, end: date) -> pd.Series:
         """Adjusted closes indexed by pandas Timestamps; empty when unknown."""
@@ -63,7 +67,13 @@ class YahooChart:
         }
         for attempt in range(4):
             time.sleep(self.pause)
-            response = self.http.get(self.URL.format(symbol=symbol), params=params, timeout=30)
+            try:
+                response = self.http.get(self.URL.format(symbol=symbol), params=params, timeout=30)
+            except requests.RequestException as problem:
+                failure = str(problem)
+                time.sleep(2**attempt)
+                continue
+            failure = f"status {response.status_code}"
             if response.status_code == 429 or response.status_code >= 500:
                 time.sleep(2**attempt)
                 continue
@@ -73,7 +83,7 @@ class YahooChart:
                 # there are no prices, which the backtest reports.
                 return _empty()
             return parse_yahoo_chart(response.json())
-        raise RuntimeError(f"Price source kept failing for {ticker} (last status {response.status_code})")
+        raise PriceError(f"Price source kept failing for {ticker} (last: {failure})")
 
 
 class PriceCache:

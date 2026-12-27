@@ -68,9 +68,12 @@ class Bls:
         if self.key:
             body["registrationkey"] = self.key
             url = URL_V2
-        response = self.http.post(url, json=body, timeout=60)
-        response.raise_for_status()
-        return response.json()
+        try:
+            response = self.http.post(url, json=body, timeout=60)
+            response.raise_for_status()
+            return response.json()
+        except requests.RequestException as problem:
+            raise BlsError(f"Could not reach the BLS API, try again in a few minutes: {problem}") from problem
 
     def fetch(self, series: list[str], start: int, end: int | None = None) -> pd.DataFrame:
         """Monthly values for the given series ids, from `start` year through `end`."""

@@ -22,7 +22,11 @@ _QUARTER = re.compile(r"^\d{4}q[1-4]$")
 PAUSE_SECONDS = 0.25  # 4 requests per second, well under the SEC's limit of 10
 
 
-class MissingUserAgent(RuntimeError):
+class SecError(RuntimeError):
+    pass
+
+
+class MissingUserAgent(SecError):
     pass
 
 
@@ -52,12 +56,20 @@ def parse_index(html: str) -> dict[str, str]:
     return found
 
 
+def _get(http: requests.Session, url: str, timeout: int) -> requests.Response:
+    try:
+        response = http.get(url, timeout=timeout)
+        response.raise_for_status()
+        return response
+    except requests.RequestException as problem:
+        raise SecError(f"Could not reach the SEC, try again in a few minutes: {problem}") from problem
+
+
 def list_datasets(http: requests.Session) -> dict[str, str]:
-    response = http.get(INDEX_URL, timeout=60)
-    response.raise_for_status()
+    response = _get(http, INDEX_URL, timeout=60)
     datasets = parse_index(response.text)
     if not datasets:
-        raise RuntimeError(f"No data set links found on {INDEX_URL}; the page layout may have changed.")
+        raise SecError(f"No data set links found on {INDEX_URL}; the page layout may have changed.")
     return datasets
 
 
@@ -89,8 +101,7 @@ def download(quarters: list[str], dest: str | Path, http: requests.Session | Non
         path = dest / f"{quarter}_form345.zip"
         if not path.exists():
             time.sleep(PAUSE_SECONDS)
-            response = http.get(available[quarter], timeout=300)
-            response.raise_for_status()
+            response = _get(http, available[quarter], timeout=300)
             partial = path.with_suffix(".part")
             partial.write_bytes(response.content)
             partial.rename(path)
