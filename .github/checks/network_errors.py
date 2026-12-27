@@ -1,10 +1,15 @@
-"""Fail when an HTTP request can crash a program with a raw traceback.
+"""Fail when an HTTP request, or reading its JSON reply, can crash a program.
 
     python .github/checks/network_errors.py [folder]
 
 Each project shows its own error type (EdgarError, BlsError, SecError, PriceError)
 as one readable line. A requests exception is none of those, so it must be caught
-where the request is made. Exempt a line, with a person's approval, by ending it:
+where the request is made and where the reply's .json() is read.
+
+Not covered: json.loads() on downloaded text. It looks the same as reading a local
+file, so flagging it would raise false alarms. Cover that with a test.
+
+Exempt a line, with a person's approval, by ending it:
     # network-ok: <reason>, until YYYY-MM-DD, approved by <name>
 """
 
@@ -30,25 +35,41 @@ def is_request(node: ast.AST) -> bool:
     return node.func.attr in METHODS and bool(CLIENT.search(ast.unparse(node.func.value)))
 
 
+def reads_reply(node: ast.AST) -> bool:
+    return (isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute)
+            and node.func.attr == "json" and not node.args)
+
+
+def imports_requests(tree: ast.AST) -> bool:
+    """Only files that use requests have replies; other libraries have a .json() too."""
+    return any(
+        (isinstance(node, ast.Import) and any(name.name == "requests" for name in node.names))
+        or (isinstance(node, ast.ImportFrom) and node.module == "requests")
+        for node in ast.walk(tree)
+    )
+
+
 def catches_requests(handler: ast.ExceptHandler) -> bool:
     kinds = handler.type.elts if isinstance(handler.type, ast.Tuple) else [handler.type]
     return any(kind is None or ast.unparse(kind).split(".")[-1] in CATCHES for kind in kinds)
 
 
-def unguarded(node: ast.AST, guarded: bool = False):
-    if is_request(node) and not guarded:
-        yield node.lineno
+def unguarded(node: ast.AST, replies: bool, guarded: bool = False):
+    if not guarded and is_request(node):
+        yield node.lineno, "a failed request"
+    if not guarded and replies and reads_reply(node):
+        yield node.lineno, "a reply that is not JSON"
     if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.Lambda)):
         guarded = False     # runs later, outside any try around the definition
     if isinstance(node, ast.Try):
         inside = guarded or any(catches_requests(handler) for handler in node.handlers)
         for child in node.body:
-            yield from unguarded(child, inside)
+            yield from unguarded(child, replies, inside)
         for child in [*node.handlers, *node.orelse, *node.finalbody]:
-            yield from unguarded(child, guarded)
+            yield from unguarded(child, replies, guarded)
         return
     for child in ast.iter_child_nodes(node):
-        yield from unguarded(child, guarded)
+        yield from unguarded(child, replies, guarded)
 
 
 def exempt(line: str) -> bool:
@@ -65,11 +86,12 @@ def main() -> int:
             continue
         files += 1
         text = path.read_text()
-        for number in sorted(set(unguarded(ast.parse(text)))):
+        tree = ast.parse(text)
+        for number, cause in sorted(set(unguarded(tree, imports_requests(tree)))):
             if exempt(text.splitlines()[number - 1]):
                 continue
             problems += 1
-            print(f"{path.relative_to(root)}:{number}: a failed request here crashes the program. Put it in a try with "
+            print(f"{path.relative_to(root)}:{number}: {cause} here crashes the program. Put it in a try with "
                   "`except requests.RequestException` and raise the project's own error "
                   "(copy `_get` in insider-radar/insider_radar/sec.py).")
     print(f"{files} files checked, {problems} problem(s)")

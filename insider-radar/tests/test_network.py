@@ -38,3 +38,12 @@ def test_prices_that_keep_failing_are_a_price_error(monkeypatch, status):
     with pytest.raises(prices.PriceError, match="kept failing for GONE"):
         source.history("GONE", date(2024, 1, 1), date(2024, 2, 1))
     assert [wait for wait in waits if wait] == [1, 2, 4, 8]
+
+
+def test_a_price_reply_that_is_not_json_is_a_price_error(monkeypatch):
+    waits = []
+    monkeypatch.setattr(prices.time, "sleep", waits.append)
+    http = _FailingHttp(200)    # an empty 200 reply, like an HTML error page, is not JSON
+    with pytest.raises(prices.PriceError, match="reply was not JSON"):
+        prices.YahooChart(pause=0, http=http).history("GONE", date(2024, 1, 1), date(2024, 2, 1))
+    assert [wait for wait in waits if wait] == [1, 2, 4, 8]

@@ -82,7 +82,13 @@ class YahooChart:
                 # example the stock was delisted before it). Either way
                 # there are no prices, which the backtest reports.
                 return _empty()
-            return parse_yahoo_chart(response.json())
+            try:
+                payload = response.json()
+            except requests.RequestException:
+                failure = "the reply was not JSON"
+                time.sleep(2**attempt)
+                continue
+            return parse_yahoo_chart(payload)
         raise PriceError(f"Price source kept failing for {ticker} (last: {failure})")
 
 
