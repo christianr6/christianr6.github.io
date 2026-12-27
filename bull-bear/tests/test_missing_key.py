@@ -44,7 +44,11 @@ def test_the_dashboard_says_to_set_the_key():
     assert "ANTHROPIC_API_KEY" in message and "\n" not in message
 
 
-@pytest.mark.parametrize("name", ["ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN"])
-def test_a_key_or_token_is_accepted(monkeypatch, name):
-    monkeypatch.setenv(name, "not-a-real-key")
+@pytest.mark.parametrize("name, value", [
+    ("ANTHROPIC_API_KEY", "not-a-real-key"),
+    ("ANTHROPIC_AUTH_TOKEN", "not-a-real-token"),
+    ("ANTHROPIC_CUSTOM_HEADERS", "X-Api-Key: not-a-real-key"),
+])
+def test_other_ways_to_sign_in_are_accepted(monkeypatch, name, value):
+    monkeypatch.setenv(name, value)
     ClaudeLlm(SOURCES.as_sections())
